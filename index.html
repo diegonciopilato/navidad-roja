@@ -1812,7 +1812,7 @@ function ambiente(dt) {
 }
 function paso(dt) {
   tJuego += dt; tVoz -= dt; moverJugador(dt); if (estado !== 'jugando') return; if (pararT > 0) pararT -= dt; moverEfectos(dt); moverGente(dt); if (estado !== 'jugando') return; moverProy(dt); if (pararT <= 0) moverZonas(dt); moverItems(dt); if (estado !== 'jugando') return;
-  for (const m of [...moviles]) if (m.mover(dt) === false) m.fin = true; moviles = moviles.filter(m => !m.fin); for (const t of [...tareas]) if ((t.t -= dt) <= 0) { t.fin = true; t.fn(); if (estado !== 'jugando') return; } tareas = tareas.filter(t => !t.fin);
+  for (const m of [...moviles]) if (m.mover(dt) === false) m.fin = true; moviles = moviles.filter(m => !m.fin); for (const t of [...tareas]) if (!t.fin && (t.t -= dt) <= 0) { t.fin = true; t.fn(); if (estado !== 'jugando') break; } tareas = tareas.filter(t => !t.fin); if (estado !== 'jugando') return; // cada tarea corre una sola vez, aunque abra una cinemática
   moverGritos(dt); moverHegel(dt); moverOndas(dt);
   if (nv.libros && (tLibro -= dt) < 0) { tLibro = nv.cadaLibro || 12; if (items.filter(p => p.tipo === 'libro').length < (nv.maxLibros || 5)) { const p = nv.sitioLibro && rnd() < .6 ? nv.sitioLibro() : lugar(7, 20); if (p) lanzarLibro(sacaLibro(), p); } }
   if (pararT <= 0) nv.tick(dt); if (estado === 'jugando') marcador(dt);
