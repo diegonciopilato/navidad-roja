@@ -433,7 +433,7 @@ const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random(
 const eleg = a => a[floor(Math.random() * a.length)];
 /* CELULAR: true en teléfonos y tabletas. Para probarlo en PC: index.html?movil */
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1), MOVIL = IOS || /[?&]movil/.test(location.search) || /Android/i.test(navigator.userAgent) || matchMedia('(pointer:coarse)').matches;
-const tc = (pc, movil) => MOVIL ? movil : pc, TAC = { x: 0, y: 0, corre: false }; // tc: texto según el aparato. TAC: la palanca táctil
+const tc = (pc, movil) => MOVIL ? movil : pc, TAC = { x: 0, y: 0, corre: false, fuego: false, toque: null, e: null, tMira: -9 }; // tc: texto según el aparato. TAC: lo que hacen los dedos
 if (MOVIL) document.documentElement.classList.add('movil');
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 let semilla = 11; // los mapas siempre salen igual
@@ -1687,11 +1687,11 @@ function moverJugador(dt) {
   const antes = J.suelo; J.suelo = false; J.pos.y += J.vel.y * dt; const b = choca(J.pos.x, J.pos.y, J.pos.z); if (b) { if (J.vel.y <= 0) { J.pos.y = b.y1; J.suelo = true; } else J.pos.y = b.y0 - ALTO - .001; J.vel.y = 0; } const yp = nv.pisoJ ? nv.alto(J.pos.x, J.pos.z) : nv.sobreMar && nv.sobreMar(J.pos.x, J.pos.z) ? agua : 0; if (J.pos.y <= yp || (yp && antes && J.vel.y <= 0 && J.pos.y - yp < .5)) { J.pos.y = J.pos.y < yp ? min(yp, max(J.pos.y, yp - .45) + dt * 7) : yp; J.vel.y = 0; J.suelo = true; } if (J.suelo && yp && yp === agua && !J.monta) { J.suelo = false; J.saltos = 0; J.vel.y = 8.6; chorro('agua', V(J.pos.x, agua, J.pos.z), 12, 5, 1); S.salto(0); } if (J.suelo) { J.saltos = 0; if (!antes && hondo > .1) chorro('agua', V(J.pos.x, agua, J.pos.z), 8, 4, 1); }
   if (J.nado) { J.aire -= dt / 9; if (J.aire <= 0) { J.aire = 0; herir(6 * dt, 'ahogo'); } } else J.aire = min(1, J.aire + dt / 2.5);
   J.inv = max(0, J.inv - dt); J.poder = max(0, J.poder - dt); if (J.inmune > 0) { J.inmune -= dt; for (const e of cerca(1.7)) if (!(e.tst > reloj)) { e.tst = reloj + .4; danar(e, 40, J); } }
-  camara(dt); const o = _b.copy(cam.position).addScaledVector(dirCam, distCam * .85).clone(), t = rayoCajas(o, dirCam, 90), cj = ultCaja, r = toca(o, dirCam, t); miraEnemigo = !!(r.e || r.p || r.fn || (cj && cj.due)); puntoMira.copy(o).addScaledVector(dirCam, min(t, r.t)); if (MOVIL && !miraEnemigo) { const e = iman(o); if (e) { miraEnemigo = true; centro(e, puntoMira); if (botonI) { const x = puntoMira.x - o.x, y = puntoMira.y - o.y, z = puntoMira.z - o.z; J.yaw += atan2(sin(atan2(-x, -z) - J.yaw), cos(atan2(-x, -z) - J.yaw)) * min(1, dt * 2.5); J.pitch += (atan2(y, hypot(x, z)) - J.pitch) * min(1, dt * 2.5); } } }
+  camara(dt); const o = _b.copy(cam.position).addScaledVector(dirCam, distCam * .85).clone(), t = rayoCajas(o, dirCam, 90), cj = ultCaja, r = toca(o, dirCam, t); miraEnemigo = !!(r.e || r.p || r.fn || (cj && cj.due)); puntoMira.copy(o).addScaledVector(dirCam, min(t, r.t)); if (MOVIL) apuntar(o, r, t, cj && cj.due, dt);
   J.tTiro -= dt; J.tTomo -= dt; J.tGolpe -= dt; J.retro = max(0, J.retro - dt * 7); const alt = J.monta ? 1.5 : 0; J.g.position.set(J.pos.x, J.pos.y + alt, J.pos.z); J.g.rotation.y = J.yaw + PI; J.bd.rotation.x = -PI / 2 - J.pitch + J.retro * .16; J.g.updateMatrixWorld(true); const boca = J.bd.localToWorld(V(0, -1.6, 0));
   const gol = J.lapiz && J.arma === 1; J.fus.visible = !gol; J.lapizM.visible = gol; if (gol) { J.lapizM.rotation.x = 0; if (J.golpe > 0) J.bd.rotation.x = -2.9 + (.3 - J.golpe) * 8; else J.bd.rotation.x = -1.1 - J.pitch * .5; }
-  if (!fijo && gol && (botonI || tecla.KeyF) && J.tGolpe <= 0) { J.tGolpe = .34; J.golpe = .3; S.tono(700, 200, .12, .2, 'triangle'); const h = V(dirCam.x, 0, dirCam.z).normalize(); if (nv.golpe) nv.golpe(h); for (const e of [...gente]) if (!e.muerto && !e.escondido && (e.bando === 'malo' || e.bando === 'cosa') && abs(e.pos.y - J.pos.y) < 3.6) { const x = e.pos.x - J.pos.x, z = e.pos.z - J.pos.z, q = hypot(x, z) || 1; if (q < 2.7 + (e.d.rad || e.s) * .7 + (e.d.simple ? 1.2 : 0) && (x * h.x + z * h.z) / q > (e.d.simple ? -.1 : .25)) { danar(e, AJ.lapizDano * (J.poder > 0 ? 1.7 : 1), J); chorro('chispa', centro(e), 6, 6); } } }
-  if (!fijo && !gol && (botonI || tecla.KeyF) && J.tTiro <= 0) {
+  if (!fijo && gol && (botonI || tecla.KeyF || TAC.fuego) && J.tGolpe <= 0) { J.tGolpe = .34; J.golpe = .3; S.tono(700, 200, .12, .2, 'triangle'); const h = V(dirCam.x, 0, dirCam.z).normalize(); if (nv.golpe) nv.golpe(h); for (const e of [...gente]) if (!e.muerto && !e.escondido && (e.bando === 'malo' || e.bando === 'cosa') && abs(e.pos.y - J.pos.y) < 3.6) { const x = e.pos.x - J.pos.x, z = e.pos.z - J.pos.z, q = hypot(x, z) || 1; if (q < 2.7 + (e.d.rad || e.s) * .7 + (e.d.simple ? 1.2 : 0) && (x * h.x + z * h.z) / q > (e.d.simple ? -.1 : .25)) { danar(e, AJ.lapizDano * (J.poder > 0 ? 1.7 : 1), J); chorro('chispa', centro(e), 6, 6); } } }
+  if (!fijo && !gol && (botonI || tecla.KeyF || TAC.fuego) && J.tTiro <= 0) {
     J.tTiro = J.poder > 0 ? AJ.cadencia * .6 : AJ.cadencia; tiros++; const d = puntoMira.clone().sub(boca); if (d.dot(dirCam) < 1.2) d.copy(dirCam); d.normalize(); const e = .009; d.x += rnd(-e, e); d.y += rnd(-e, e); d.z += rnd(-e, e); const pe = V(J.pos.x, J.pos.y + 1.3 + alt, J.pos.z), hb = boca.clone().sub(pe), lb = hb.length();
     lanzar('bala', rayoCajas(pe, hb.normalize(), lb) >= lb ? boca : pe, d.multiplyScalar(85), { propio: true, v: 1.1, dano: AJ.balaDano * (J.poder > 0 ? 1.7 : 1), de: J }); J.retro = 1; S.tiro(); fogonazo.position.copy(boca); fogonazo.visible = true; fogonazo.scale.setScalar(rnd(.8, 1.5)); fogonazo.t = .04; tremor = max(tremor, .05);
   }
@@ -1730,7 +1730,7 @@ function seguir() { estado = 'jugando'; $('capa').classList.add('oculto'); captu
 function menu() {
   salir(); estado = 'menu'; construir(0); agua = .35; estado = 'menu'; J.casco = 0; J.cascoM.visible = J.lapizM.visible = false; J.inmune = 0; J.tupac = false; J.mat.emissive.setRGB(0, 0, 0); J.g.visible = true; menuJefa = armarBarcaza(); $('noche').style.opacity = 0; Mus.poner('menu');
   pantalla(`<h1 class="tit">Navidad Roja<span>El juego de Marx</span></h1><p class="bajada">Eres Karl Marx. Tus tomos de El Capital son bombas.</p><button id="jugar">Jugar</button><nav>${NIVELES.map((n, i) => `<button class="niv" data-i="${i}"><b>${i + 1}</b>${i === 4 ? 'Nivel final: ' : ''}${n.nombre}</button>`).join('')}</nav>
-  ${MOVIL ? `<dl><dt>Pulgar izquierdo</dt><dd>Moverte. Al borde, corres</dd><dt>Pulgar derecho</dt><dd>Mirar. Desde el botón de disparo, disparas y apuntas</dd><dt>Libro con K</dt><dd>Lanzar tomo</dd><dt>Flechas</dt><dd>Saltar, hasta tres veces</dd><dt>Libros de abajo</dt><dd>Tócalos para usar su poder</dd></dl>` : `<dl><dt>W A S D, Shift</dt><dd>Moverte, correr</dd><dt>Ratón o flechas</dt><dd>Mirar</dd><dt>Clic o F</dt><dd>Disparar</dd><dt>Clic derecho o Q</dt><dd>Lanzar tomo</dd><dt>Espacio</dt><dd>Saltar, hasta tres veces</dd><dt>1, 2, 3, 4</dt><dd>Usar un libro de poder</dd><dt>E o rueda</dt><dd>Cambiar de arma: fusil o lápiz (desde el nivel 3)</dd><dt>P, M</dt><dd>Pausa, silencio</dd></dl>`}`);
+  ${MOVIL ? `<dl><dt>Pulgar izquierdo</dt><dd>Moverte. A fondo, corres</dd><dt>Pulgar derecho</dt><dd>Arrastra para mirar</dd><dt>Disparar</dt><dd>Apunta y dispara solo. O toca al enemigo</dd><dt>Libro con K</dt><dd>Lanzar tomo</dd><dt>Flechas</dt><dd>Saltar, hasta tres veces</dd><dt>Libros de abajo</dt><dd>Tócalos para usar su poder</dd></dl>` : `<dl><dt>W A S D, Shift</dt><dd>Moverte, correr</dd><dt>Ratón o flechas</dt><dd>Mirar</dd><dt>Clic o F</dt><dd>Disparar</dd><dt>Clic derecho o Q</dt><dd>Lanzar tomo</dd><dt>Espacio</dt><dd>Saltar, hasta tres veces</dd><dt>1, 2, 3, 4</dt><dd>Usar un libro de poder</dd><dt>E o rueda</dt><dd>Cambiar de arma: fusil o lápiz (desde el nivel 3)</dd><dt>P, M</dt><dd>Pausa, silencio</dd></dl>`}`);
   $('jugar').onclick = () => entrar(0); for (const b of document.querySelectorAll('.niv')) b.onclick = () => entrar(+b.dataset.i);
 }
 
@@ -1839,9 +1839,10 @@ function arrancar() { menu(); requestAnimationFrame(cuadro); setTimeout(precarga
 <script>
 'use strict';
 /* === CELULAR: CONTROLES TÁCTILES === En PC este archivo no hace nada
-   izquierda: palanca para moverte; si la llevas al borde, corres. derecha: arrastra para mirar
+   izquierda: palanca para moverte; a fondo, corres. derecha: arrastra para mirar
+   disparar: sale solo cuando un enemigo queda en la mira. También: toca a quien quieras darle, deja el dedo quieto, o usa el botón
    botones: disparar (sin soltar, arrastra y apuntas), tomo, saltar, cambiar de arma, revivir, pausa. Los libros de poder se tocan */
-let pintaTactil = () => {};
+let pintaTactil = () => {}, apuntar = () => {};
 if (MOVIL) {
   const t = $('tactil'), I = d => `<svg viewBox="0 0 48 48">${d}</svg>`, raya = 'fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"';
   const FUSIL = I(`<path fill="#fff" d="M4 21h26v-3h14v4h-3v4H31l-3 5h-5l-1 8h-6l2-9h-5L6 35H2z"/>`), LAPIZ = I('<path fill="#ffd21a" d="M12 28 30 10l8 8-18 18z"/><path fill="#ff8fa0" d="m32 8 3-3q2-2 4 0l4 4q2 2 0 4l-3 3z"/><path fill="#fff" d="m10 30 8 8-12 4z"/>');
@@ -1849,28 +1850,62 @@ if (MOVIL) {
   const boton = q => t.querySelector(`[data-q=${q}]`), pal = $('palanca'), bola_ = pal.firstElementChild, dedos = new Map(), radio = () => pal.offsetWidth / 2 || 55;
   const suelta = q => { if (q === 'fuego') botonI = false; if (q === 'salto') tecla.Space = false; if (q === 'mover') { TAC.x = TAC.y = 0; TAC.corre = false; pal.className = ''; pal.style.left = pal.style.top = bola_.style.transform = ''; } };
   t.addEventListener('pointerdown', e => {
-    e.preventDefault(); if (estado !== 'jugando') return; const b = e.target.closest('[data-q]'), q = b ? b.dataset.q : e.clientX < innerWidth * .44 ? 'mover' : 'mirar'; if (q === 'pausa') return pausar();
-    if (q === 'mover') { if ([...dedos.values()].some(d => d.q === q)) return; pal.className = 'va'; pal.style.left = e.clientX + 'px'; pal.style.top = e.clientY + 'px'; }
-    if (b) b.classList.add('va'); dedos.set(e.pointerId, { q, b, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+    e.preventDefault(); if (estado !== 'jugando') return; const b = e.target.closest('[data-q]'), q = b ? b.dataset.q : e.clientX < innerWidth * .44 && ![...dedos.values()].some(d => d.q === 'mover') ? 'mover' : 'mirar'; if (q === 'pausa') return pausar();
+    if (q === 'mover') { pal.className = 'va'; pal.style.left = e.clientX + 'px'; pal.style.top = e.clientY + 'px'; }
+    if (b) b.classList.add('va'); const d = { q, b, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: reloj, t: e.timeStamp, lejos: 0 }; dedos.set(e.pointerId, d);
+    if (q === 'mirar') { const o = enemigoEn(d.x, d.y); if (o) TAC.toque = { e: o, d }; } // tocas a un enemigo: le disparas al instante
     if (q === 'fuego') botonI = true; if (q === 'salto') pideSalto = tecla.Space = true; if (q === 'tomo') pideTomo = true; if (q === 'arma') cambiarArma(); if (q === 'revive' && J.tupac && J.fijo <= 0) revivir();
   });
   addEventListener('pointermove', e => {
-    const d = dedos.get(e.pointerId); if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; d.x = e.clientX; d.y = e.clientY;
-    if (d.q !== 'mover') { if (estado !== 'jugando') return; const k = .0062 * (miraEnemigo ? .62 : 1); J.yaw -= dx * k; J.pitch = clamp(J.pitch - dy * k * .8, -1.1, 1.2); return; }
-    const R = radio(), x = (d.x - d.x0) / R, y = (d.y - d.y0) / R, m = hypot(x, y), n = max(1, m); TAC.x = m > .14 ? x / n : 0; TAC.y = m > .14 ? -y / n : 0; TAC.corre = m > 1.1 && TAC.y > .3; pal.classList.toggle('corre', TAC.corre); bola_.style.transform = `translate(${x / n * R}px,${y / n * R}px)`;
+    const d = dedos.get(e.pointerId); if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y, ms = max(4, e.timeStamp - d.t), al = min(innerWidth, innerHeight) / 390; d.x = e.clientX; d.y = e.clientY; d.t = e.timeStamp; d.lejos = max(d.lejos, hypot(d.x - d.x0, d.y - d.y0) / al);
+    if (d.q !== 'mover') { // despacio: fino. rápido: giras más. Con un enemigo en la mira, el giro se frena
+      if (estado !== 'jugando' || (d.q === 'mirar' && d.lejos < 5)) return; const v = hypot(dx, dy) / ms / al, k = .0063 / al * (1 + .9 * clamp((v - .5) / 1.2, 0, 1)) * (miraEnemigo && v < .8 ? .62 : 1); TAC.tMira = reloj; if (TAC.toque && TAC.toque.d === d && d.lejos > 14) TAC.toque = { d, libre: true };
+      J.yaw -= dx * k; J.pitch = clamp(J.pitch - dy * k * .8, -1.1, 1.2); return;
+    }
+    const R = radio(); { const x = d.x - d.x0, y = d.y - d.y0, m = hypot(x, y), s = m - R * 1.35; if (s > 0) { d.x0 += x / m * s; d.y0 += y / m * s; pal.style.left = d.x0 + 'px'; pal.style.top = d.y0 + 'px'; } } // la palanca sigue al dedo
+    const x = (d.x - d.x0) / R, y = (d.y - d.y0) / R, m = hypot(x, y), n = max(1, m); TAC.x = m > .14 ? x / n : 0; TAC.y = m > .14 ? -y / n : 0; TAC.corre = m > .92 && TAC.y > .3; pal.classList.toggle('corre', TAC.corre); bola_.style.transform = `translate(${x / n * R}px,${y / n * R}px)`;
   });
-  for (const v of ['pointerup', 'pointercancel']) addEventListener(v, e => { const d = dedos.get(e.pointerId); if (!d) return; dedos.delete(e.pointerId); if (d.b) d.b.classList.remove('va'); if (![...dedos.values()].some(o => o.q === d.q)) suelta(d.q); });
+  for (const v of ['pointerup', 'pointercancel']) addEventListener(v, e => { const d = dedos.get(e.pointerId); if (!d) return; dedos.delete(e.pointerId); if (d.b) d.b.classList.remove('va');
+    if (TAC.toque && TAC.toque.d === d) { if (TAC.toque.libre) TAC.toque = null; else { TAC.toque.d = null; TAC.toque.fin = max(reloj, d.t0 + .32); } } else if (v === 'pointerup' && !d.b && estado === 'jugando' && d.lejos < 12 && reloj - d.t0 < .24) TAC.toque = { e: enemigoEn(d.x, d.y), x: d.x, y: d.y, fin: reloj + .32 }; // toque corto en cualquier parte: disparas ahí
+    if (![...dedos.values()].some(o => o.q === d.q)) suelta(d.q); });
   $('libros').addEventListener('pointerdown', e => { const d = e.target.closest('#libros>div'); e.preventDefault(); if (d) usarLibro([...$('libros').children].indexOf(d)); });
   $('cinta').addEventListener('click', e => { if (e.target.closest('small')) finCine(); });
   // que el navegador no haga zoom, ni seleccione, ni mueva la página
   for (const e of [t, $('libros')]) e.addEventListener('touchstart', v => v.preventDefault(), { passive: false }); document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('visibilitychange', () => { if (document.hidden) pausar(); }); document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) pausar(); }); $('c').addEventListener('webglcontextrestored', () => { ren.shadowMap.needsUpdate = true; });
   let armaV = -1; pintaTactil = () => { const a = boton('arma'), r = boton('revive'); a.classList.toggle('oculto', !J.lapiz); if (armaV !== J.arma) { armaV = J.arma; a.innerHTML = J.arma ? FUSIL : LAPIZ; } r.classList.toggle('oculto', !J.tupac); r.lastElementChild.textContent = J.tupac > 1 ? '×' + J.tupac : ''; boton('tomo').classList.toggle('no', !(J.tomos > 0 || J.chanchos > 0)); };
-}
-/* Imán suave: si apuntas cerca de un enemigo a la vista, el disparo va hacia él. Solo en celular: con el dedo cuesta más apuntar */
-function iman(o) {
-  let m = 1, e = null; for (const a of gente) { if (a.muerto || a.escondido || a.bando !== 'malo') continue; centro(a, _a).sub(o); const l = _a.length(); if (l > 48 || l < .5) continue; const g = Math.acos(clamp(_a.dot(dirCam) / l, -1, 1)) / (.085 + .5 * (a.d.rad || a.s || 1) / l); if (g < m) { m = g; e = a; } }
-  if (!e) return null; centro(e, _a).sub(o); const l = _a.length(); return rayoCajas(o, _a.divideScalar(l), l) < l - .8 ? null : e;
+
+  /* === APUNTAR CON EL DEDO === */
+  const blanco = a => !a.muerto && !a.escondido && !a.inmortal && (a.bando === 'malo' || a.objetivoBot || (a.bando === 'cosa' && !!a.onda)), _p = V(), _r = V(), _s = V(), ang = (a, b) => atan2(sin(a - b), cos(a - b));
+  const pecho = (a, v) => { const e = (a.d.esf || ESF)[0]; return e ? v.set(a.pos.x, a.pos.y + e[0] * a.s, a.pos.z) : centro(a, v); }, gordo = a => { const e = (a.d.esf || ESF)[0]; return e ? e[1] * a.s : a.d.rad || 1; };
+  const claro = (o, a) => { pecho(a, _s).sub(o); const l = _s.length(); return l < 1 || rayoCajas(o, _s.divideScalar(l), l) > l - (a.caja ? gordo(a) + .8 : .2); }, _j = V();
+  const alcanza = a => claro(_j.set(J.pos.x, J.pos.y + (J.monta ? 2.9 : 1.4), J.pos.z), a), seVe = (o, a) => claro(o, a) && alcanza(a); // lo ve la cámara y también el fusil
+  function enemigoEn(x, y) { // el que está más cerca de tu dedo, en la pantalla
+    const o = _r.copy(cam.position).addScaledVector(dirCam, distCam * .85).clone(), f = innerHeight / 2 / Math.tan(cam.fov * PI / 360), l = []; cam.updateMatrixWorld();
+    for (const a of gente) { if (!blanco(a) && (a.muerto || a.escondido || a.inmortal || a.bando !== 'cosa' || !(a.d.esf || ESF)[0])) continue; pecho(a, _p); const L = _p.distanceTo(cam.position); if (L > 75) continue; _p.project(cam); if (_p.z > 1) continue; const g = hypot((_p.x + 1) * innerWidth / 2 - x, (1 - _p.y) * innerHeight / 2 - y) - gordo(a) * f / L; if (g < 40 * min(innerWidth, innerHeight, 540) / 390) l.push([g, a]); }
+    l.sort((a, b) => a[0] - b[0]); const q = l.slice(0, 5).find(q => seVe(o, q[1])); return q ? q[1] : null;
+  }
+  /* o: de donde sale la mira. r: lo que hay justo en la mira. Decide a quién va el disparo, si sale solo, y cuánto ayuda la cámara */
+  apuntar = (o, r, lim, due, dt) => {
+    TAC.fuego = false; if (due && (due.inmortal || due.muerto)) due = null; let q = TAC.toque; if (q && !q.d && reloj > q.fin) q = TAC.toque = null; if (q && q.e && (!blanco(q.e) && q.e.bando !== 'cosa' || q.e.muerto || q.e.inmortal || !gente.includes(q.e))) { q.e = null; if (q.d) q.libre = true; else q = TAC.toque = null; }
+    if (!q) for (const d of dedos.values()) if (d.q === 'mirar' && d.lejos < 9 && reloj - d.t0 > .2) q = TAC.toque = { d, x: d.x, y: d.y }; // dedo quieto: disparas ahí
+    const gol = J.lapiz && J.arma === 1, pulsa = botonI || !!q, arr = reloj - TAC.tMira < .14, vivo_ = r.e && !r.e.inmortal ? r.e : null; let e = q && q.e || null;
+    if (q && !e && !q.libre) { // disparo a un punto de la pantalla
+      cam.updateMatrixWorld(); _p.set(q.x / innerWidth * 2 - 1, 1 - q.y / innerHeight * 2, .5).unproject(cam).sub(cam.position).normalize(); _r.copy(cam.position).addScaledVector(_p, distCam * .85); const t = rayoCajas(_r, _p, 90), k = toca(_r, _p, t); puntoMira.copy(_r).addScaledVector(_p, min(t, k.t)); TAC.fuego = true; TAC.e = null; return;
+    }
+    if (!e) e = vivo_; const enMira = !!e && e === vivo_;
+    if (!e && !r.p && !r.fn && !due) { // nadie justo en la mira: el más cercano a ella
+      const c = gol ? 1.1 : pulsa ? arr ? .16 : .5 : .13, tope = gol ? 7 : 48, l = []; for (const a of gente) { if (!blanco(a) || abs(a.pos.x - o.x) > tope || abs(a.pos.z - o.z) > tope || (!pulsa && a.bando === 'cosa')) continue; pecho(a, _p).sub(o); const h = hypot(_p.x, _p.z), L = _p.length(); if (L > tope || L < .5) continue; const w = gordo(a) / L, k = c * (a === TAC.e ? 1.35 : 1), g = hypot(max(0, abs(ang(atan2(-_p.x, -_p.z), J.yaw)) - w), max(0, abs(atan2(_p.y, h) - J.pitch) - w) / 1.7) / k; if (g < 1) l.push([g + L * .006 - (a === TAC.e ? .25 : 0), a]); }
+      l.sort((a, b) => a[0] - b[0]); const s = l.slice(0, 5).find(q => seVe(o, q[1])); e = s ? s[1] : null;
+    }
+    if (!e) { TAC.e = null; TAC.fuego = pulsa || !!(r.p || r.fn || (due && due.tipo !== 'florero' && min(lim, r.t) < (gol ? 5 : 45))); return; }
+    // adelanta el disparo si el enemigo se mueve
+    if (TAC.e !== e) { TAC.e = e; TAC.v = V(); TAC.a = e.pos.clone(); } else if (dt > 0) { _p.copy(e.pos).sub(TAC.a).divideScalar(dt); if (_p.length() > 24) _p.set(0, 0, 0); TAC.v.lerp(_p, min(1, dt * 10)); TAC.a.copy(e.pos); }
+    miraEnemigo = true; if (!enMira) pecho(e, puntoMira); const L = puntoMira.distanceTo(o), h = hypot(e.pos.x - J.pos.x, e.pos.z - J.pos.z); if (!gol) puntoMira.addScaledVector(TAC.v, min(.5, L / 85));
+    const llega = gol ? h < 2.9 + (e.d.rad || e.s) * .7 + (e.d.simple ? 1.2 : 0) && abs(e.pos.y - J.pos.y) < 3.6 : L < 44; TAC.fuego = pulsa || (llega && !e.escudo && e.tipo !== 'florero' && (gol || !enMira || alcanza(e)));
+    if (J.monta || h < 1 || !(pulsa || TAC.fuego) || (gol && !llega && !pulsa)) return; // la cámara acompaña: fuerte si tú disparas, apenas si dispara solo
+    pecho(e, _p).sub(o); const [k, my, mp] = arr ? [1.5, .5, .5] : pulsa ? [9, 7, 5] : gol ? [6, 3, 1] : [2.5, TAC.y > .5 ? .3 : .7, 1.2], gy = ang(atan2(-_p.x, -_p.z), J.yaw) * k, gp = (atan2(_p.y, hypot(_p.x, _p.z)) - J.pitch) * k; J.yaw += clamp(gy, -my, my) * dt; if (!enMira) J.pitch = clamp(J.pitch + clamp(gp, -mp, mp) * dt, -1.1, 1.2);
+  };
 }
 
 </script>
@@ -2250,7 +2285,7 @@ NIVELES.push({
   empezar(p) {
     this.tDam = 3; this.tEd = 6; this.tPar = 12; this.tCura = 20; this.calma = 0; this.seco = 0; for (let i = 0; i < HAB; i++) { const q = lugar(8, 44, { pos: V(0, 0, 7) }), a = crear('habitante', q.x, q.z); this.ponBote(a); }
     if (p) { this.ola(p); J.pos.set(4.6, 3.65, 4.6); J.yaw = PI / 4; agua = OLAS[p].agua; return; }
-    this.o = 0; this.meta_ = agua = -1.2; this.calma = this.CALMA; this.seco = 1; tHuaico = Infinity; rio.visible = lluvia.visible = false; this.rayos = false; this.ola(0, true); despues(12, () => guia('Las escaleras de costales suben a los techos.')); despues(20, () => guia('Solo te ayuda la gente que rescatas: busca la flecha verde.')); despues(30, () => guia('El hospital te cura si te acercas.'));
+    this.o = 0; this.meta_ = agua = -1.2; this.calma = this.CALMA; this.seco = 1; tHuaico = Infinity; rio.visible = lluvia.visible = false; this.rayos = false; this.ola(0, true); if (MOVIL) despues(3.5, () => guia('Apunta y dispara solo. O toca al enemigo.')); despues(12, () => guia('Las escaleras de costales suben a los techos.')); despues(20, () => guia('Solo te ayuda la gente que rescatas: busca la flecha verde.')); despues(30, () => guia('El hospital te cura si te acercas.'));
   },
   llueve() { rio.visible = lluvia.visible = true; this.rayos = true; S.trueno(); U.rayo.value = 1; cartel(OLAS[0].n, OLAS[0].s); agua = -.12; this.meta_ = OLAS[this.o].agua; tHuaico = OLAS[this.o].huaico || Infinity; },
   sitioLibro() { const u = EDIF.universidad; if (u.hp > 0) { const p = lugar(6.6, 9.5, { pos: V(u.x, 0, u.z) }); return p; } this.repartir(eleg(this.libros)); return null; },
