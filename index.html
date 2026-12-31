@@ -995,14 +995,20 @@ def('damnificado2', { ropa: '#8f5a9a', pant: '#3a3a44', piel: PIELES[4], corte: 
 def('vecino', { ropa: '#b3121b', pant: '#33405a', piel: PIELES[3], sombrero: 'chotano', arma: 'honda', panuelo: ORO });
 /* --- Nivel 2 --- */
 /* Congresistas: personas de pie, con saco, corbata y banda de su partido, y cara de perro: hocico, colmillos, orejas y cola */
-function perro({ pelo, hocico, ropa, banda, piel, cabello, caidas }) {
-  return humano({ ropa, pant: ropa, piel, mano: piel, camisa: BLANCO, corbata: '#d8202a', banda, corte: 'lados', pelo: cabello, cejas: NEGRO, fn: (c, h, bi, bd) => {
-    c.add(cil(.17, .17, .1, 10), NEGRO, 0, 1.45, 0).add(cono(.07, .3, 5), pelo, 0, .86, -.42, -2).add(cono(.08, .46, 5), pelo, 0, 1.08, -.56, -.35); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; c.add(cono(.035, .13, 4), '#e8e8ee', cos(a) * .2, 1.45, sin(a) * .2, sin(a) * PI / 2, 0, -cos(a) * PI / 2); }
-    h.add(ico(.17, 1), hocico, 0, .1, .22).add(caja(.27, .17, .36), hocico, 0, .11, .4).add(ico(.08, 0), NEGRO, 0, .2, .58).add(caja(.24, .07, .34), hocico, 0, -.11, .34, .42).add(caja(.2, .03, .3), '#7a1420', 0, -.07, .36, .42).add(caja(.12, .03, .34), '#ff6a80', 0, -.07, .44, .5);
-    for (const s of [-1, 1]) { h.add(cono(.04, .17, 4), '#ffffff', s * .1, -.02, .53, PI).add(cono(.03, .11, 4), '#ffffff', s * .115, 0, .4, PI).add(cono(.03, .11, 4), '#ffffff', s * .035, .005, .56, PI).add(cono(.03, .12, 4), '#ffffff', s * .09, -.1, .46, .42); if (caidas) h.add(caja(.1, .42, .22), pelo, s * .31, .24, -.02, 0, 0, s * .22).add(caja(.2, .09, .22), pelo, s * .22, .46, -.02, 0, 0, s * -.3); else h.add(cono(.15, .42, 4), pelo, s * .2, .56, -.02, -.1, 0, s * -.24).add(cono(.08, .26, 4), '#f0b0a8', s * .2, .53, .06, -.1, 0, s * -.24); }
-    for (const m of [bi, bd]) for (const k of [-1, 0, 1]) m.add(cono(.022, .1, 4), NEGRO, k * .05, -.66, .04, PI);
-  } });
+function perro({ pelo, hocico, ropa, banda, piel, cabello, caidas }) { // en cuatro patas. El frente mira a +z
+  const c = M(), h = M(), b = M(), p = M();
+  c.add(cil(.31, .27, .62, 10), ropa, 0, .86, .2, PI / 2).add(cil(.27, .24, .5, 10), ropa, 0, .84, -.3, PI / 2).add(ico(.29, 1), ropa, 0, .88, .46, 0, 0, 0, 1, 1.05, .8).add(ico(.25, 1), pelo, 0, .84, -.52); // pecho, lomo y anca
+  c.add(caja(.2, .06, .34), BLANCO, 0, .6, .42, -.5).add(caja(.09, .05, .42), '#d8202a', 0, .56, .4, -.5).add(cil(.325, .325, .1, 10), banda, 0, .86, .06, PI / 2 + .35).add(cil(.3, .3, .07, 10), BLANCO, 0, .85, -.08, PI / 2 + .35);
+  c.add(cil(.17, .22, .36, 8), pelo, 0, 1.08, .6, .75).add(cil(.21, .21, .1, 10), NEGRO, 0, 1.12, .64, .75); for (let i = 0; i < 8; i++) { const a = i / 8 * PI * 2; c.add(cono(.035, .13, 4), '#e8e8ee', cos(a) * .24, 1.12 + sin(a) * .17, .64 - sin(a) * .17, sin(a) * PI / 2 - .8, 0, -cos(a) * PI / 2); }
+  c.add(cono(.07, .34, 5), pelo, 0, 1.02, -.76, -.75).add(cono(.08, .46, 5), pelo, 0, 1.26, -.92, -.2); // cola parada
+  cara(h, piel); PELO.lados(h, cabello); h.add(ico(.17, 1), hocico, 0, .1, .22).add(caja(.27, .17, .36), hocico, 0, .11, .4).add(ico(.08, 0), NEGRO, 0, .2, .58).add(caja(.24, .07, .34), hocico, 0, -.11, .34, .42).add(caja(.2, .03, .3), '#7a1420', 0, -.07, .36, .42).add(caja(.13, .03, .42), '#ff6a80', 0, -.08, .5, .6);
+  for (const s of [-1, 1]) { h.add(cono(.04, .17, 4), '#ffffff', s * .1, -.02, .53, PI).add(cono(.03, .11, 4), '#ffffff', s * .115, 0, .4, PI).add(cono(.03, .11, 4), '#ffffff', s * .035, .005, .56, PI).add(cono(.03, .12, 4), '#ffffff', s * .09, -.1, .46, .42); if (caidas) h.add(caja(.1, .42, .22), pelo, s * .31, .24, -.02, 0, 0, s * .22).add(caja(.2, .09, .22), pelo, s * .22, .46, -.02, 0, 0, s * -.3); else h.add(cono(.15, .42, 4), pelo, s * .2, .56, -.02, -.1, 0, s * -.24).add(cono(.08, .26, 4), '#f0b0a8', s * .2, .53, .06, -.1, 0, s * -.24); }
+  b.add(cil(.11, .085, .4), ropa, 0, -.18, 0).add(cil(.095, .095, .05), BLANCO, 0, -.39, 0).add(cil(.07, .06, .3), pelo, 0, -.54, 0).add(caja(.17, .1, .24), hocico, 0, -.71, .05); // pata delantera
+  p.add(ico(.17, 1), ropa, 0, -.08, 0, 0, 0, 0, .8, 1.25, 1.05).add(cil(.1, .07, .34), ropa, 0, -.3, .05, -.4).add(cil(.065, .055, .34), pelo, 0, -.52, -.05, .45).add(caja(.17, .1, .25), hocico, 0, -.71, .03); // pata trasera, con corva
+  for (const m of [b, p]) for (const k of [-1, 0, 1]) m.add(cono(.022, .09, 4), NEGRO, k * .055, -.72, .2, PI / 2);
+  return { cuerpo: pieza(c, 0, 0, 0), cabeza: pieza(h, 0, 1.13, .72), bi: pieza(b, .2, .76, .42), bd: pieza(b, -.2, .76, .42), pi: pieza(p, .18, .76, -.44), pd: pieza(p, -.18, .76, -.44) };
 }
+const PERRO = /^perrito/;
 def('perritoN', () => perro({ pelo: '#8a4a1e', hocico: '#c98a4e', ropa: '#23222b', banda: NARANJA, piel: PIELES[1], cabello: '#2a1c14' })); def('perritoC', () => perro({ pelo: '#6d7280', hocico: '#aeb3bf', ropa: '#26345a', banda: '#5cc8f2', piel: PIELES[2], cabello: '#8f8b84', caidas: true }));
 def('aliaga', () => { const c = M(), h = M(), p = M(), R = '#f2a0ac'; c.add(ico(.62, 2), R, 0, .85, 0, 0, 0, 0, 1, .92, 1.25).add(new T.TorusGeometry(.1, .03, 5, 10), R, 0, 1.05, -.8); h.add(ico(.38, 2), R, 0, .1, .05).add(cil(.17, .19, .16, 10), '#e07f90', 0, .03, .42, PI / 2); for (const s of [-1, 1]) h.add(ico(.035), NEGRO, s * .06, .03, .51).add(ico(.07), BLANCO, s * .15, .22, .33).add(ico(.035), NEGRO, s * .15, .22, .39).add(cono(.12, .22, 4), R, s * .24, .45, 0, .3, 0, -s * .3).add(caja(.13, .04, .05), '#6b5a50', s * .15, .33, .36, 0, 0, -s * .2); h.add(caja(.3, .08, .2), '#8b857b', 0, .47, 0); p.add(cil(.12, .1, .42), R, 0, -.18, 0).add(cil(.11, .11, .1), '#5a3a3f', 0, -.4, 0); return { cuerpo: pieza(c, 0, 0, 0), cabeza: pieza(h, 0, 1.05, .72), bi: pieza(p, .3, .46, .4), bd: pieza(p, -.3, .46, .4), pi: pieza(p, .3, .46, -.4), pd: pieza(p, -.3, .46, -.4) }; });
 const SOLCITO = c => { c.add(cil(.09, .09, .03, 12), ROJO, 0, 1.15, .335, PI / 2); for (let k = 0; k < 8; k++) c.add(cono(.03, .09, 3), ROJO, cos(k * PI / 4) * .15, 1.15 + sin(k * PI / 4) * .15, .335, 0, 0, k * PI / 4 - PI / 2); };
@@ -1387,6 +1393,7 @@ const IA = {
     if (dxz(a, J) < 2 && abs(a.pos.y - J.pos.y) < 2.4) { salvados++; puntos += 100; S.premio(); sumar(a); nv.alSalvar && nv.alSalvar(a); }
   },
 };
+const T_BR = .5; // lo que dura un brinco de perro
 function animar(a, dt) {
   const rap = hypot(a.vel.x, a.vel.z); a.fase += dt; const f = a.fase; let sw = sin(f * (a.d.paso || 9)) * min(.8, rap * .24), bi = -sw * .7, bd = sw * .7, pi = sw, pd = -sw, y = 0, rx = 0, cx = 0, bz = 0; const cuatro = a.d.cuatro;
   if (cuatro) { bi = sw; bd = -sw; pi = -sw; pd = sw; y = abs(sin(f * 9)) * .05 * min(1, rap); }
@@ -1408,6 +1415,15 @@ function animar(a, dt) {
     default: if (a.apunta || a.carga > 0) { const o = a.obj; if (!cuatro) bd = -PI / 2 - (o ? atan2(o.pos.y - a.pos.y, max(1, dxz(a, o))) : 0) + (a.carga > 0 ? sin(f * 40) * .06 : 0); }
   }
   if ((a.golpe = (a.golpe || 0) - dt) > 0) { bd = -2.6 + (.3 - a.golpe) * 7; if (cuatro) cx = -.5; }
+  if (a.mn && PERRO.test(a.mn)) { // perro: trota despacio, galopa rápido, brinca y lame
+    const w = f * 13; bz = cx = rx = y = 0;
+    if (a.br > 0) { const u = 1 - a.br / T_BR; y = sin(u * PI) * .95; rx = lerp(-.6, .5, u); bi = bd = u < .75 ? -1.15 : -.3; pi = pd = u < .8 ? .95 : -.4; cx = -.2; }
+    else if (a.pose === 'lame') { rx = .36; y = -.1; bi = bd = -.95; pi = pd = -.36; cx = .62 + sin(w * 1.1) * .2; bz = .16; }
+    else if (a.pose === 'arriba' || a.pose === 'baile') { rx = -.95; y = .12; bi = -.9 + sin(w) * .4; bd = -.9 - sin(w) * .4; pi = pd = .95; }
+    else if (rap > 2.4) { bi = sin(w) * .95; bd = sin(w - .6) * .95; pi = -sin(w - .2) * .95; pd = -sin(w - .8) * .95; y = max(0, sin(w + 1.3)) * .2; rx = sin(w + .5) * .13; cx = -rx * .8; }
+    else { const q = sin(f * 8) * min(.55, rap * .3); bi = q; bd = -q; pi = -q; pd = q; y = abs(q) * .06; cx = sin(f * 3) * .06; }
+    if (a.golpe > 0) { rx = -.28; cx = -.5 + (.3 - a.golpe) * 4; bi = bd = -.7; } // mordida
+  }
   if (a.cuerpo) { const k = min(1, dt * 14); a.bi.rotation.x = lerp(a.bi.rotation.x, bi, k); a.bd.rotation.x = lerp(a.bd.rotation.x, bd, k); a.bi.rotation.z = bz; a.bd.rotation.z = -bz; a.pi.rotation.x = lerp(a.pi.rotation.x, pi, k); a.pd.rotation.x = lerp(a.pd.rotation.x, pd, k); a.cabeza.rotation.x = cx; a.cabeza.rotation.z = sin(f * 2.2) * .05; }
   a.g.position.set(a.pos.x, a.pos.y + y * a.s, a.pos.z); a.g.rotation.set(rx, a.yaw, 0, 'YXZ');
   if (a.mat) { const e = a.mat.emissive; if ((a.flash -= dt) > 0) e.setRGB(.9, .8, .6); else if (a.carga > 0 && a.bando === 'malo') e.setRGB(.22, .13, 0); else if (a.super) e.setRGB(.25, .02, .02); else if (a.zombi) e.setRGB(.06, .13, .02); else if (a.bando === 'malo') a.d.tono ? e.setRGB(...a.d.tono) : e.setRGB(.13, .004, .008); else e.setRGB(0, 0, 0); }
@@ -1639,15 +1655,23 @@ const LIBROS = {
   deng: { autor: 'Deng Xiaoping', titulo: 'Gato negro, gato blanco', color: '#2f5a7a', poder: 'Gato negro, gato blanco', hace: 'Tres gatos gigantes cazan enemigos.', frase: '«No importa de qué color sea el gato, con tal que cace ratones».', usar() { ['gatoN', 'gatoB', 'gatoO'].forEach((g, i) => { aliados('gato', 1, 18, { gato: g })[0].tma = reloj + i * .5; }); S.miau(1); darEfecto('deng', 'Gatos cazadores', 18, { cada(dt) { if (rnd() < dt * .9) { const g = gente.find(a => a.tipo === 'gato'); if (g) maullar(g); } } }); } },
   xi: { autor: 'Xi Jinping', titulo: 'La gobernación de China', color: '#a8101a', poder: 'La Ruta de la Seda', get hace() { return nv.puente ? 'Un puente rojo te lleva por encima.' : 'Cinco ejecutivos armados te siguen.'; }, usar() { if (nv.puente) nv.puente(); else aliados('ejecutivo', 5, 15); if (Mus.f('china-tema').ok !== false) Mus.temporal('china-tema', 11); } },
   spinoza: { autor: 'Spinoza', titulo: 'Ética', color: '#1f6a6a', poder: 'Conatus', hace: 'Nada te hace daño.', usar() { J.inmune = max(0, J.inmune) + 10; Mus.temporal('estrella', J.inmune); darEfecto('spinoza', 'Conatus', 10, { suma: true }); } },
+  gramsci: { autor: 'Gramsci', titulo: 'Cuadernos de la cárcel', color: '#6a5a4a', poder: 'Contrahegemonía', hace: 'Los enemigos cercanos se pasan a tu bando.', usar() { contrahegemonia(); } },
   benjamin: { autor: 'Walter Benjamin', titulo: 'Tesis sobre la historia', color: '#2a2a44', poder: 'Pausa activa', hace: 'Detiene el tiempo.', usar() { pararT = max(0, pararT) + 7; Voz.sonar(Mus.f('tiempo'), 1); bola(centro(J), 22, '#ffe11a'); $('c').classList.add('gris'); darEfecto('benjamin', 'Pausa activa', 7, { suma: true, fin() { pararT = 0; $('c').classList.remove('gris'); } }); } },
   ruzzarin: { autor: 'China', titulo: 'Materialismo político', color: '#c8102e', poder: 'Oso Ruzzarin', hace: 'Ruzzarin pelea contigo.', usar() { if (nv.ruzzarin) nv.ruzzarin(); } },
   capital: { autor: 'Karl Marx', titulo: 'El Capital', color: '#b3121b', poder: 'El fantasma del comunismo', hace: 'Termina con todo.', usar() { nv.fantasma && nv.fantasma(); } },
 };
+/* Contrahegemonía: los comunes cercanos se pasan a tu bando para siempre. Tope: 30 vivos, sale el más antiguo */
+const R_GRAM = 17, MAX_CONV = 30; let nConv = 0;
+function contrahegemonia() {
+  const e = comunes(R_GRAM), g = V(J.pos.x, J.pos.y + 1.5, J.pos.z); bola(g, R_GRAM, '#ff5a6a'); S.onda();
+  e.forEach((a, i) => { if (i < 14) arco(g, centro(a), .4); a.vida = a.alFin = undefined; if (a.simple || a.d.simple) { convertir(a, 'aliado', { gi: i * 2.4, conv: ++nConv, gua: false }); a.gr = nv.blancoG && nv.blancoG(a) || { muerto: true, d: {}, pos: a.pos }; } else convertir(a, 'aliado', { conv: ++nConv, pose: null }); if (nv.flojos) a.hp = a.hpMax = max(1, a.hpMax * .4); nv.alBajar && nv.alBajar(a); });
+  const l = gente.filter(a => a.conv && a.bando === 'aliado' && !a.muerto).sort((a, b) => a.conv - b.conv); while (l.length > MAX_CONV) caer(l.shift()); if (e.length) aviso(e.length + ' se pasaron a tu bando');
+}
 function maullar(a) { const f = Voz.frase('gatito'), d = dxz(a, J); if ((a.tma || 0) > reloj) return; a.tma = reloj + .7; if (!f || !Voz.sonar(f[1], Voz.vol(d * .6), a)) if (d < 22) S.miau(a.gato === 'gatoN' ? .8 : 1.15); }
 function explicar(id, tecla_) { const l = LIBROS[id], c = $('poder'); c.className = ''; c.style.animation = 'none'; c.offsetWidth; c.style.animation = ''; c.innerHTML = `${logo(id)}<b class="au">${l.autor}</b><h3>${l.titulo}</h3><p>${tecla_ && !MOVIL ? `<kbd>${tecla_}</kbd>` : ''}${l.hace}</p>`; tPoder = 4; }
 function tomarLibro(id) { const L = LIBROS[id]; if (id === 'capital') J.libros.length = 0; if (J.libros.length >= 4) { if (!(tLleno > reloj)) { tLleno = reloj + 6; guia(tc('Llevas 4 libros. Usa uno: 1, 2, 3 o 4.', 'Llevas 4 libros. Toca uno para usarlo.')); } return false; } J.libros.push({ id, usos: L.usos || 1 }); explicar(id, J.libros.length); }
-function usarLibro(i) { const l = J.libros[i]; if (!l || estado !== 'jugando' || J.fijo > 0) return; const L = LIBROS[l.id]; J.libros.splice(i, 1); L.usar(l); invocar(L.poder, L.frase || L.hace, L.frase ? 5.5 : 4, L.autor, l.id); S.premio(); }
-let tPoder = 0, tLleno = 0;
+function usarLibro(i) { const l = J.libros[i]; if (!l || estado !== 'jugando' || J.fijo > 0) return; const L = LIBROS[l.id]; tOcio = 0; J.libros.splice(i, 1); L.usar(l); invocar(L.poder, L.frase || L.hace, L.frase ? 5.5 : 4, L.autor, l.id); S.premio(); }
+let tPoder = 0, tLleno = 0, tOcio = 0; const OCIO = 20, OCIO_V = 6; // 20 segundos con libros y sin usar ninguno: flechas durante 6. Luego vuelve a contar
 
 /* === HEGEL: se guarda y se activa. Funde enemigos mientras dura === */
 let hg = null, tHeg = 0; const CADAH = .4;
@@ -1725,7 +1749,7 @@ function limpiar() {
 function construir(i) { limpiar(); iNivel = i; nv = NIVELES[i]; letraNivel = nv.letra || 'chicha'; semilla = 11 + i * 97; agua = -50; nv.hacer(); hacerRejilla(); ren.shadowMap.needsUpdate = true; }
 function comenzar(i, p = null) {
   if (estado === 'menu' || estado === 'final') { puntos = 0; J.libros = []; J.lapiz = i > 1; J.arma = 0; J.chanchos = J.nalox = 0; J.ejercito = null; J.tomos = AJ.tomosIni; avisoOnda = false; } S.ini(); construir(i); punto = p; tJuego = tiros = aciertos = bajas = salvados = 0;
-  const [x, y, z, w] = nv.ini; J.pos.set(x, y, z); J.yaw = w || 0; J.pitch = -.05; J.vel.set(0, 0, 0); J.hp = AJ.vida; J.tomos = max(J.tomos, AJ.tomosIni); J.aire = 1; J.inv = 2; J.inmune = J.veloz = J.lento = J.poder = J.fijo = J.casco = 0; J.hegel = J.tCupo = 0; J.cupo = 24; J.tupac = J.oculto = false; J.monta = null; J.saltos = 0; J.bd.rotation.z = J.cabeza.rotation.y = 0; J.g.visible = true; J.saco.visible = true; distCam = 4; tDano = tremor = 0; tLibro = 3; mazoL = []; vueltaL = 0;
+  const [x, y, z, w] = nv.ini; J.pos.set(x, y, z); J.yaw = w || 0; J.pitch = -.05; J.vel.set(0, 0, 0); J.hp = AJ.vida; J.tomos = max(J.tomos, AJ.tomosIni); J.aire = 1; J.inv = 2; J.inmune = J.veloz = J.lento = J.poder = J.fijo = J.casco = 0; J.hegel = J.tCupo = 0; J.cupo = 24; J.tupac = J.oculto = false; J.monta = null; J.saltos = 0; J.bd.rotation.z = J.cabeza.rotation.y = 0; J.g.visible = true; J.saco.visible = true; distCam = 4; tDano = tremor = 0; tLibro = 3; mazoL = []; vueltaL = 0; vecesL = {}; tOcio = 0; J.libros = J.libros.filter(l => l.id !== nv.sinLibro);
   campo(rej.cJ, [J]); estado = 'jugando'; $('capa').classList.add('oculto'); $('hud').classList.remove('oculto'); document.body.dataset.n = i + 1; Voz.preparar(i); if (i === 2) fotoArchivo(1); if (i === 4) for (let k = 1; k < 9; k++) fotoArchivo(k); Mus.poner(nv.musica); capturar(); nv.empezar(p); traerAliados(); $('noche').style.opacity = 0; if (i && !p && nv.vuelo && !vistas[i]) { vistas[i] = true; recorrido(); } else mision(nv.mision, p ? 3 : 4.5); ult = performance.now();
 }
 function ponJefe(a, nombre, tema = a.tipo) { a.jefe = true; jefe = { a, nombre }; Mus.jefe('jefe-' + tema); presentar(a, nombre); } function finJefe(sigue) { jefe = null; if (!sigue) Mus.jefe(null); } // sigue: su canción no se corta hasta que llega la otra
@@ -1791,7 +1815,7 @@ function leerDoc(titulo, sub, html, fn) { estado = 'leyendo'; trasLeer = fn; for
 function finLeer() { if (estado !== 'leyendo') return; clearTimeout(leerDoc.t); document.body.classList.remove('leyendo'); $('lectura').classList.add('oculto'); $('doc').classList.add('oculto'); estado = 'jugando'; J.inv = max(J.inv, 1.2); if (!document.pointerLockElement) capturar(); ult = performance.now(); const f = trasLeer; trasLeer = null; f && f(); }
 const PT = { malo: '#ff3b3b', bueno: '#4fd46a', aliado: '#3f9dff', cosa: '#ff9a2e' };
 function marcador(dt) {
-  pon('ola', nv.nombre); ponH('meta', gta(nv.meta())); pon('puntos', 'S/ ' + String(puntos).padStart(8, '0')); pon('nivel', nv.dato ? nv.dato() : ''); pon('vidaNum', String(max(0, ceil(J.hp)))); $('vidaBarra').style.transform = `scaleX(${clamp(J.hp / AJ.vida, 0, 1)})`; $('aire').classList.toggle('oculto', J.aire > .99); $('aireBarra').style.transform = `scaleX(${J.aire})`; $('barraVida').classList.toggle('poca', J.hp < 30); { const h = $('hud'), si = J.libros.length > 0 && J.hp <= AJ.vida * (h.classList.contains('urge') ? .36 : .3); if (si !== h.classList.contains('urge')) { h.classList.toggle('urge', si); if (si) S.tono(880, 1320, .18, .16, 'square'); } if (si) $('libros').dataset.t = tc(J.libros.length > 1 ? `¡Usa un poder! Teclas 1 a ${J.libros.length}` : '¡Usa tu poder! Tecla 1', J.libros.length > 1 ? '¡Toca un poder!' : '¡Toca tu poder!'); } $('casco').classList.toggle('nada', J.casco <= 0); $('cascoBarra').style.transform = `scaleX(${clamp(J.casco / 60, 0, 1)})`; pon('cascoNum', String(max(0, ceil(J.casco / .6))));
+  pon('ola', nv.nombre); ponH('meta', gta(nv.meta())); pon('puntos', 'S/ ' + String(puntos).padStart(8, '0')); pon('nivel', nv.dato ? nv.dato() : ''); pon('vidaNum', String(max(0, ceil(J.hp)))); $('vidaBarra').style.transform = `scaleX(${clamp(J.hp / AJ.vida, 0, 1)})`; $('aire').classList.toggle('oculto', J.aire > .99); $('aireBarra').style.transform = `scaleX(${J.aire})`; $('barraVida').classList.toggle('poca', J.hp < 30); { const h = $('hud'), poca = J.hp <= AJ.vida * (h.classList.contains('poca') ? .36 : .3); if (!J.libros.length || poca || tOcio > OCIO + OCIO_V) tOcio = 0; else if (!(J.fijo > 0)) tOcio += dt; const si = J.libros.length > 0 && (poca || tOcio > OCIO); h.classList.toggle('poca', poca); if (si !== h.classList.contains('urge')) { h.classList.toggle('urge', si); if (si) S.tono(880, 1320, .18, .16, 'square'); } if (si) $('libros').dataset.t = tc(J.libros.length > 1 ? `¡Usa un poder! Teclas 1 a ${J.libros.length}` : '¡Usa tu poder! Tecla 1', J.libros.length > 1 ? '¡Toca un poder!' : '¡Toca tu poder!'); } $('casco').classList.toggle('nada', J.casco <= 0); $('cascoBarra').style.transform = `scaleX(${clamp(J.casco / 60, 0, 1)})`; pon('cascoNum', String(max(0, ceil(J.casco / .6))));
   ponH('tomos', (J.chanchos ? '<i class="ch"></i>'.repeat(J.chanchos) : '') + Array.from({ length: AJ.tomosMax }, (_, i) => `<i class="${i < J.tomos ? '' : 'no'}"></i>`).join('')); ponH('libros', J.libros.map((l, i) => `<div><kbd>${i + 1}</kbd>${logo(l.id)}<span>${LIBROS[l.id].autor}</span><b>${LIBROS[l.id].titulo}</b></div>`).join(''));
   const ef = Object.keys(efectos); ponH('efectos', ef.map(k => `<div>${LIBROS[k] ? logo(k) : ''}<span>${efectos[k].nombre || LIBROS[k] && LIBROS[k].poder || ''}</span><i id="ef-${k}"></i></div>`).join('') + (J.tupac && !MOVIL ? `<div>${logo('tupac')}<span>Tecla T${J.tupac > 1 ? ' ×' + J.tupac : ''}</span></div>` : '')); for (const k of ef) $('ef-' + k).style.transform = `scaleX(${efectos[k].t / efectos[k].max})`;
   $('armas').classList.toggle('oculto', !J.lapiz); $('armas').children[0].className = J.arma ? '' : 'si'; $('armas').children[1].className = J.arma ? 'si' : ''; moverNombres(); moverPancartas(); pintaTactil();
@@ -1828,7 +1852,8 @@ function paso(dt) {
 }
 function lanzarLibro(id, p, quien) { const l = LIBROS[id], b = soltar('libro', p.x, p.z, { libro: id, v: 50, y: p.y === undefined ? null : p.y }); S.tono(880, 1320, .3, .15, 'triangle'); rotulo('cae', 1, 'Cayó un libro: ' + l.titulo, 3, 'cae'); return b; }
 /* Mazo: salen todos los libros del nivel antes de repetir. La primera vuelta va en orden */
-let mazoL = [], vueltaL = 0; function sacaLibro() { if (!mazoL.length) { mazoL = [...nv.libros]; if (vueltaL++) mazoL.sort(() => rnd() - .5); } return mazoL.shift(); }
+let mazoL = [], vueltaL = 0, vecesL = {}; // nv.topeL: cuántas veces puede salir un libro en el nivel
+function sacaLibro() { const cabe = k => !(nv.topeL && vecesL[k] >= nv.topeL[k]); mazoL = mazoL.filter(cabe); if (!mazoL.length) { mazoL = nv.libros.filter(cabe); if (vueltaL++) mazoL.sort(() => rnd() - .5); } const k = mazoL.shift(); vecesL[k] = (vecesL[k] || 0) + 1; return k; }
 let menuJefa = null, terminado = false; // terminado: ya viste el final. El menú sale con todos los salvados
 const LUGM = [[1.2, 6.1], [2.05, 6.45], [5.05, 6.55], [5.95, 6.7], [0.35, 4.5, 1], [1.15, 4.35, 1], [1.95, 4.5, 1], [2.7, 4.35, 1], [-0.75, 4.5, 1], [-1.6, 4.35, 1], [-2.45, 4.5, 1], [-3.3, 4.35, 1], [3.35, 5.5, 1.1], [5.0, 5.5, 1.1], [5.75, 5.3, 1.1], [3.2, 3.3, 3.66], [4.1, 3.6, 3.66], [5.0, 3.3, 3.66], [5.9, 3.6, 3.66], [1.6, 3.3, 2], [2.45, 3.3, 2], [-1.3, 3.3, 2], [-2.2, 3.3, 2], [-3.1, 3.3, 2], [-1.0, 3.9, 1], [-2.4, 6.2], [-4.3, 6]],
   LUGE = [['sideral', 3, 6.35, { s: 1.12, pose: 'baile' }], ['gringo1', 4.15, 6.5, { pose: null }], ['gringo2', 6.7, 6.2, { pose: null }], ['gringo3', -3.3, 6.2, { pose: null }], ['princesa0', -1.35, 5.9, { t: 'princesa', pose: null }], ['princesa1', 6.5, 5.2, { t: 'princesa', y: 1.1, pose: null }], ['princesa3', -5.2, 5.9, { t: 'princesa', pose: null }]];
@@ -1983,7 +2008,7 @@ function motoG(col) {
 'use strict';
 /* === PANTALLA DE CARGA === Baja todos los audios del nivel antes de empezar */
 const CONSEJOS = ['Destruye a todos los empresarios que veas. Rescata gente: pelea contigo y te sigue al otro nivel.', 'Toca a la gente que camina por el Congreso: se une a ti. Los de rojo te dan un casco.', 'El lápiz barre bots de un golpe. ' + tc('Tecla E para cambiar de arma.', 'Cambia de arma con su botón.'), 'Salta sobre el mar: el agua te impulsa.', 'En el mapa, los archivos son cuadros celestes.', 'Rusia y China te lanzan libros de poder. ' + tc('Úsalos con 1, 2, 3 y 4.', 'Tócalos para usarlos.')];
-const vistas = []; // recorridos que ya viste
+const vistas = [], vistasC = {}; // recorridos y escenas que ya viste
 function entrar(i, p = null) {
   S.ini(); capturar(); const l = Voz.delNivel(i).filter((a, k) => !k || !a.une), antes = estado, n = l.length, c = $('carga'); if (l.every(a => a.ok !== null)) return comenzar(i, p);
   estado = 'cargando'; $('capa').classList.add('oculto'); $('hud').classList.add('oculto'); c.children[0].textContent = 'Nivel ' + (i + 1); c.children[1].textContent = NIVELES[i].nombre; c.children[2].textContent = CONSEJOS[i]; const b = c.querySelector('i'); b.style.transform = 'scaleX(0)'; c.classList.remove('oculto');
@@ -1995,7 +2020,7 @@ function entrar(i, p = null) {
 
 /* === CINEMÁTICAS === El juego se congela y otra cámara muestra algo. No son videos.
    op: { dur, cam(t): mueve la cámara, mover(dt, t): lo que sí se mueve, textos: [[segundo, título, texto]], bajo: letras abajo, fin } */
-let escena = null;
+let escena = null, tCineF = -99; // tCineF: cuándo terminó la última escena
 function cinematica(op) {
   if (estado !== 'jugando' || (nv.cine && !op.fuerza)) return false; estado = 'cine'; escena = { t: 0, n: -1, textos: [], ...op }; for (const k in tecla) tecla[k] = false; botonI = pideTomo = pideSalto = false; document.body.classList.add('encine');
   escena.pista = b => { const q = escena.textos[0]; if (q) { q[2] = b; escena.n = -2; } }; const c = $('cinta'); c.className = op.bajo ? 'bajo' : ''; c.innerHTML = '<div></div><small>' + tc('Espacio: saltar', 'Saltar') + '</small>'; escena.g = J.g.visible; J.g.visible = op.marx !== false; moverCine(0); return true;
@@ -2006,14 +2031,14 @@ function moverCine(dt) {
 }
 function quitarCine() { escena = null; $('cinta').className = 'oculto'; $('cinta').innerHTML = ''; $('nombres').style.display = ''; document.body.classList.remove('encine'); }
 function finCine() {
-  if (estado !== 'cine' || !escena) return; const e = escena; quitarCine(); estado = 'jugando'; J.g.visible = true; J.inv = max(J.inv, 1.4); ult = performance.now(); e.fin && e.fin(); if (estado !== 'jugando') return; if (!document.hasFocus() || (!document.pointerLockElement && !sinLock)) capturar();
+  if (estado !== 'cine' || !escena) return; const e = escena; tCineF = reloj; quitarCine(); estado = 'jugando'; J.g.visible = true; J.inv = max(J.inv, 1.4); ult = performance.now(); e.fin && e.fin(); if (estado !== 'jugando') return; if (!document.hasFocus() || (!document.pointerLockElement && !sinLock)) capturar();
 }
 const mirarA = (x, y, z, tx, ty, tz) => { cam.position.set(x, y, z); cam.lookAt(tx, ty, tz); };
 /* Recorrido del inicio, del nivel 2 en adelante: tiempo detenido, la cámara vuela por el mapa y las letras dicen qué hacer.
    nv.vuelo: [{ p: cámara, m: a dónde mira, t: título, s: texto }] */
 function recorrido() {
   const l = nv.vuelo, P = new T.CatmullRomCurve3(l.map(q => V(...q.p)), false, 'centripetal'), Q = new T.CatmullRomCurve3(l.map(q => V(...q.m)), false, 'centripetal'), T1 = 3.7, n = l.length - 1, dur = l.length * T1, a = V(), b = V();
-  if (nv.alVolar) nv.alVolar(true); cinematica({ dur, textos: l.map((q, i) => [max(0, i * T1 - .1), q.t, q.s, q.bajo]), cam(t) { const u = clamp(t / T1 - .5, 0, n), i = min(n - 1, floor(u)), f = u - i, k = (i + f * f * (3 - 2 * f)) / n; P.getPoint(k, a); Q.getPoint(k, b); mirarA(a.x + sin(t * .5) * .25, a.y, a.z, b.x, b.y, b.z); }, mover(dt, t) { if (nv.enVuelo) nv.enVuelo(dt, t); }, fin() { if (nv.alVolar) nv.alVolar(false); mision(nv.mision, 4); } });
+  if (nv.alVolar) nv.alVolar(true); cinematica({ dur, textos: l.map((q, i) => [max(0, i * T1 - .1), q.t, q.s, q.bajo]), cam(t) { const u = clamp(t / T1 - .5, 0, n), i = min(n - 1, floor(u)), f = u - i, k = (i + f * f * (3 - 2 * f)) / n; P.getPoint(k, a); Q.getPoint(k, b); mirarA(a.x + sin(t * .5) * .25, a.y, a.z, b.x, b.y, b.z); }, fin() { if (nv.alVolar) nv.alVolar(false); mision(nv.mision, 4); } });
 }
 /* Ángulo sin nada que tape. Mira paredes, letreros y árboles */
 const _ray = new T.Raycaster();
@@ -2350,7 +2375,7 @@ NIVELES.push({
 <script>
 'use strict';
 /* === NIVEL 2: EL CONGRESO === */
-tipo('congresista', { mod: ['perritoN', 'perritoC'], bando: 'malo', hp: 36, s: 1.08, vel: 6.2, ia: 'melee', dano: 7, cad: .95, alcM: 1.7, puntos: 80, voz: 'congresista', paso: 12 });
+tipo('congresista', { mod: ['perritoN', 'perritoC'], cuatro: true, esf: [[.8, .66, 1], [1.28, .48, 1.8]], arma(a) { a.hy = .85; a.alto = 1.85; }, bando: 'malo', hp: 36, s: 1.08, vel: 6.2, ia: 'melee', dano: 7, cad: .95, alcM: 1.7, puntos: 80, voz: 'congresista', paso: 12 });
 tipo('policia', { mod: 'policia', bando: 'malo', hp: 55, vel: 4.6, ia: 'melee', dano: 9, cad: 1.2, puntos: 90, voz: 'policia', mataNeutros: true });
 tipo('tren', { bando: 'cosa', hp: 130, esf: [], rad: 4, fijo: true, sinSombra: true, puntos: 0, arma(a) { const m = poner(a.loco ? 'locomotora' : 'vagon'); a.g.add(m); } });
 tipo('aliaga', { mod: 'aliaga', bando: 'malo', hp: 900, vel: 6.6, s: 1.5, puntos: 1500, voz: 'aliaga', noConv: true, paso: 14, esf: [[.9, .75, 1]],
@@ -2395,7 +2420,11 @@ function tirarLapiz(a) { // cae donde estás apuntando
 ITEM.lapizG = { geo: 'lapizG', tam: 1.5, toma() { J.poder = max(J.poder, 12); darEfecto('lapiz', 'Lápiz de Castillo: JP ataca', 12, { fin() { for (const a of gente) if (a.tipo === 'jp' && !a.captado) convertir(a, 'neutro'); } }); let n = 0; while (cuantos('jp') < 8) { const p = lugar(3, 9); crear('jp', p.x, p.z); } for (const a of gente) if (a.tipo === 'jp' && !a.captado) { convertir(a, 'aliado', { ia: a.d.ia, unido: true }); if (!n++) decir(a, 'jp', 1, true); } } };
 
 /* --- Rospigliosi --- */
-const lamer = (a, dt) => { const r = jefe && jefe.a; if (!r) return (a.lame = false); if (dxz(a, r) > 2.6 * r.s * .6) { irA(a, r, a.d.vel * 1.1); a.pose = null; if (a.choco) a.pos.lerp(r.pos, dt); } else { a.dx = a.dz = 0; mirar(a, r.pos.x, r.pos.z, dt); a.pose = 'limpia'; if (!r.muerto && r.hp < r.hpMax * .6) { r.hp += 7 * dt; if (rnd() < dt * 3) chorro('billete', V(r.pos.x, 1, r.pos.z), 1, 2); } } };
+const lamer = (a, dt) => { // corre a los zapatos de Rospigliosi y lo cura. a.tla: hasta cuándo
+  const r = jefe && jefe.a, pe = PERRO.test(a.mn || ''); if (!r || r.muerto || (a.tla && reloj > a.tla)) { a.lame = false; a.tla = 0; a.pose = null; return; }
+  if (dxz(a, r) > (pe ? 2.15 : 2.6 * r.s * .6)) { irA(a, r, a.d.vel * 1.1); a.pose = null; if (a.choco) a.pos.lerp(r.pos, dt); return; } a.dx = a.dz = 0; mirar(a, r.pos.x, r.pos.z, dt); a.pose = pe ? 'lame' : 'limpia';
+  if (r.hp < r.hpMax * (a.tla ? .97 : .6)) { r.hp += (a.tla ? 13 : 7) * dt; if (rnd() < dt * 3) { chorro('billete', V(r.pos.x, 1, r.pos.z), 1, 2); cruz(r.pos.x + rnd(-1.2, 1.2), r.pos.y + rnd(1, 4), r.pos.z + rnd(-1.2, 1.2)); } } if (a.tla && rnd() < dt * 2.5) S.ruido(.09, 2400, 500, .12);
+};
 tipo('rospigliosi', { mod: 'rospigliosi', bando: 'malo', hp: 2600, s: 2.3, vel: 3.7, puntos: 8000, voz: 'rospigliosi', noConv: true, atraviesa: true, ancho: .5, paso: 6, sinPremio: true, rad: 2.4,
   arma(a) { a.jefe = true; a.esc = poner(M().add(caja(1.25, 1.75, .07), '#3a4a5a', 0, 1.05, .72).add(caja(1.05, .5, .09), '#a8d0e0', 0, 1.5, .73).add(caja(.9, .2, .1), BLANCO, 0, .95, .74).geo()); a.g.add(a.esc); a.t = 3; a.escudo = true; a.fz = 0; a.acu = 0; a.alto = 2.5; },
   alHerir(a, d) { if ((a.acu += d) > 130) { a.acu = 0; const p = a.pos; soltar('fajo', p.x + rnd(-3, 3), p.z + rnd(-3, 3)); chorro('billete', centro(a), 12, 6); } },
@@ -2408,7 +2437,12 @@ tipo('rospigliosi', { mod: 'rospigliosi', bando: 'malo', hp: 2600, s: 2.3, vel: 
     if (pr < .4 && (a.tp = (a.tp || 0) - dt) < 0) { a.tp = 9; let n = 0; for (const o of gente) if (o.bando === 'malo' && (o.tipo === 'congresista' || o.tipo === 'verde') && n < 4) { o.lame = true; n++; } }
   },
   alCaer(a) { nv.cae(a); return false; } });
-{ const m = TIPOS.congresista, f = IA.melee; m.ia = (a, dt) => a.lame ? lamer(a, dt) : f(a, dt); }
+{ const m = TIPOS.congresista, f = IA.melee; m.ia = (a, dt) => { if (a.lame) return lamer(a, dt); if (a.pose === 'lame') a.pose = null; if (!brincar(a, dt)) f(a, dt); }; }
+/* Brinco de perro: se lanza sobre su presa y muerde al caer */
+function brincar(a, dt) {
+  const o = a.obj; if (a.br > 0) { a.br -= dt; a.dx = a.bx; a.dz = a.bz; if (a.br <= 0) { a.tbr = rnd(2.4, 5); chorro('barro', a.pos, 3, 3); if (vivo(o) && dxz(a, o) < 1.9 && abs(o.pos.y - a.pos.y) < 2.2) { a.golpe = .3; a.tiro = a.d.cad; S.mordida(); if (o === J) herir(a.d.dano, 'compra', a.pos); else danar(o, a.d.dano, a); } } return true; }
+  a.tbr = (a.tbr === undefined ? rnd(.6, 3) : a.tbr) - dt; if (a.tbr > 0 || !o || !a.ve || abs(o.pos.y - a.pos.y) > 1.6) return false; const d = dxz(a, o); if (d < 2.6 || d > 7) return false; const v = min(12.5, (d - .9) / T_BR * 1.25); a.br = T_BR; a.bx = (o.pos.x - a.pos.x) / d * v; a.bz = (o.pos.z - a.pos.z) / d * v; a.yaw = atan2(a.bx, a.bz); S.tono(420, 240, .12, .1, 'sawtooth'); return true;
+}
 function policias(r, n) { decir(r, 'rospigliosi', 3, true); cartel('Llegan policías', 'Rospigliosi los llama. Reprimen a tu gente.', 2.4); S.sirena(); r.escudo = true; r.t = 4; for (let i = 0; i < n; i++) { const [x, z] = PUERTAS[i % 4]; crear('policia', x + rnd(-1.5, 1.5), z + rnd(-1.5, 1.5)); } nv.aviones(3); }
 function billetazo(r) { decir(r, 'rospigliosi', 4, true); cartel('Rospigliosi reparte billetes', '~g~Obras~s~ se pasó a su bando. Todavía puedes ganarle.', 2.6); r.escudo = true; r.t = 5; for (let i = 0; i < 9; i++) soltar('fajo', r.pos.x + rnd(-6, 6), r.pos.z + rnd(-6, 6)); chorro('billete', centro(r), 60, 10); while (cuantos('verde') < 8) { const p = lugar(8, 18); crear('verde', p.x, p.z); } for (const a of gente) if (a.tipo === 'verde' && !a.captado) { convertir(a, 'malo', { lame: true, sigueJ: false, unido: false, ia: a.d.ia, dano: 1 }); for (const s of [-1, 1]) pegar(a.cabeza, ['S/'], { w: 64, h: 64, fondo: '#7fbf5a', colores: ['#0d3a10'], borde: null }, s * .1, .24, .3, .17, .17); despues(rnd(6, 10), () => a.lame = false); } }
 
@@ -2418,7 +2452,7 @@ GEO.avion = M().add(cil(.55, .4, 5.4, 9), '#5a6470', 0, 0, 0, PI / 2).add(cono(.
 const MAT_LAD = new T.MeshLambertMaterial({ color: '#8a4a30' });
 NIVELES.push({
   mision: 'Limpia el Congreso y libera a ~y~Castillo~s~',
-  nombre: 'El Congreso', letra: 'estado', voces: 'nivel-2', musica: 'nivel-2', tam: [60, 52], techo: 9, ini: [0, 0, -8, PI], libros: ['lenin', 'mariategui'], cadaLibro: 10, maxSigue: 12, gana: ['Cayó el Congreso', 'Castillo es libre. Su lápiz es tu segunda arma' + tc(': tecla E', '') + '. La plaza te espera.'],
+  nombre: 'El Congreso', letra: 'estado', voces: 'nivel-2', musica: 'nivel-2', tam: [60, 52], techo: 9, ini: [0, 0, -8, PI], libros: ['gramsci', 'lenin', 'mariategui', 'gramsci'], topeL: { mariategui: 2 }, cadaLibro: 10, maxSigue: 12, gana: ['Cayó el Congreso', 'Castillo es libre. Su lápiz es tu segunda arma' + tc(': tecla E', '') + '. La plaza te espera.'],
   alto(x, z) { if (z < -13) return hypot(x, z + 21.4) < 40 && abs(x) < 9 && z < -17.9 ? (abs(x) < 6.5 && z < -19.9 ? 1 : .5) : 0; const r = hypot(x, z + 13); return r < 10.5 ? 0 : min(NC, floor((r - 10.5) / 3.4) + 1) * HC; },
   hacer() {
     cielo2({ alto: '#6fa4cf', niebla: '#4a382c', cerca: 40, lejos: 130, hemi: 2.7, sol: 1.7, solC: '#ffe8c0', hemiC: '#fff0dc', sueloC: '#8a5a3a' }); const E = ciudad(20), W = ciudad(20, false), R = '#7a4a2c', R2 = '#6a3e24', H = 15, C = -13, MA = '#e9dcc0';
@@ -2457,26 +2491,44 @@ NIVELES.push({
   agrietar(k) { const n = floor((1 - max(0, k)) * 46); while (this.quita < n) this.soltarLadrillo(this.lad[this.quita++], 0); },
   romperPared() { this.roto = true; finJefe(); while (this.quita < 88) this.soltarLadrillo(this.lad[this.quita++], 4); /* quedan los del borde: hueco roto */ quitarCaja(this.paredC); for (let i = 0; i < 5; i++) { const p = V(rnd(-2.4, 2.4), NC * HC + rnd(.5, 3.6), 24.6); bola(p, 3.4, i % 2 ? '#fff3d0' : '#ffd27a'); chorro('barro', p, 26, 11); chorro('humo', p, 5, 3); } S.boom(1); S.huaico(); tremor = 1.3; destello(.85); golpeZona(V(0, NC * HC, 22), 10, 300, '', J); this.cas.th = 0; logro('La pared cayó', 'Sal por el ~y~hueco~s~ con Castillo.'); },
   empezar(p) {
-    this.roto = this.yendo = false; this.rv = null; this.mu = null; this.dijoL = 0;
+    this.roto = this.yendo = false; this.tRoj = 0; this.mu = null; this.dijoL = 0;
     this.f = p || 0; this.q = p ? 0 : 42; this.tC = 0; this.al = 0; this.alT = false; this.sal = false; this.campoS = null; this.tAv = 9; this.tPol = 12; this.tAnt = 14; this.cas = crear('castillo', 24.8, -20.2, { y: .35, yaw: -PI / 2 }); const n = (t, c, a, b) => { for (let i = 0; i < c; i++) { const q = lugar(a, b, { pos: V(0, 0, -6) }); if (t === 'amarillo') crear(t, q.x, q.z); else suelto(t, q.x, q.z); } }; n('amarillo', 12, 5, 28); n('jp', 5, 9, 26); n('verde', 5, 9, 26); n('rojo', 4, 9, 26); for (const t of ['jp', 'verde', 'rojo']) { const q = lugar(2, 4); crear(t, q.x, q.z).unido = true; } // empiezas con tres
     const PU = ['amarillo', 'verde', 'jp', 'rojo', 'estudiante0', 'estudiante1', 'ambulante', 'periodista', 'damnificado0', 'damnificado1', 'famoso0', 'famoso2']; for (const s of [-1, 1]) for (let i = 0; i < 17; i++) crear('publico', s * (27 + (i % 2) * 1), -12 + i * 2.05, { mod: eleg(PU), y: 7.6, yaw: -s * PI / 2, pose: rnd() < .6 ? 'arriba' : 'cel' }); for (let i = 0; i < 24; i++) crear('publico', -23 + i * 2, 23 + (i % 2) * .9, { mod: eleg(PU), y: 7.6, yaw: PI, pose: rnd() < .6 ? 'arriba' : 'cel' });
-    if (p) this.jefeSale(); else { this.tPol = 4; for (let i = 0; i < 7; i++) { const q = lugar(8, 15); this.q--; crear('congresista', q.x, q.z); } despues(6, () => guia('Toca a la gente que camina por aquí: se une a ti. Los de ~r~rojo~s~ llevan un casco en las manos: acércate y es tuyo.')); }
+    if (p) this.jefeSale(); else { this.tPol = 4; for (let i = 0; i < 7; i++) { const q = lugar(8, 15); this.q--; crear('congresista', q.x, q.z); } despues(6, () => guia('Toca a la gente que camina por aquí: se une a ti. Los de ~r~rojo~s~ llevan un casco en las manos.')); }
   },
   congresista() { const s = eleg(PUERTAS); return crear('congresista', s[0] + rnd(-1, 1), s[1] + rnd(-1, 1)); },
-  /* En el recorrido, tres rojitos te muestran sus cascos */
-  enVuelo(dt, t) {
-    if (!this.rv) this.rv = gente.filter(a => a.tipo === 'rojo' && !a.unido).slice(0, 3), gente.forEach(a => { const x = a.pos.x + 6.4, z = a.pos.z + 11.4, d = hypot(x, z) || 1; if (d < 5.5 && a.bando !== 'adorno') { a.pos.x = -6.4 + x / d * 6.2; a.pos.z = -11.4 + z / d * 6.2; a.g.position.set(a.pos.x, a.pos.y, a.pos.z); } }); /* despeja la vista */ this.rv.forEach((a, i) => { a.pos.set(-7.6 + (i - 1) * 1.5, 0, -13.6 - (i === 1 ? .5 : 0) + (i - 1) * .7); a.vel.set(0, 0, 0); a.yaw = atan2(-4.6 - a.pos.x, -8.4 - a.pos.z); a.pose = 'ofrece'; a.cm.visible = true; a.cm.position.y = 2.34 + abs(sin(t * 4 + i)) * .16; animar(a, dt); if (rnd() < dt * 5) chorro('oro', V(a.pos.x, 2.7, a.pos.z), 1, 2); });
+  /* Al poco de empezar, la primera vez que te hieren (o a los 12 segundos), un rojito llega con su casco. La cámara lo muestra y te lo da */
+  rojito() {
+    let a = gente.filter(o => o.tipo === 'rojo' && !o.muerto && !o.captado && !o.unido).sort((x, y) => dxz(x, J) - dxz(y, J))[0], q = null; for (let i = 0; i < 14 && !q; i++) { const g = J.yaw + PI + (i % 2 ? 1 : -1) * i * .22, l = 5 - i * .08, x = J.pos.x + sin(g) * l, z = J.pos.z + cos(g) * l; if (libre(x, z) && abs(this.alto(x, z) - J.pos.y) < 1.2) q = { x, z }; } q = q || lugar(3, 5);
+    if (!a) a = crear('rojo', q.x, q.z); a.pos.set(q.x, this.alto(q.x, q.z), q.z); a.vel.set(0, 0, 0); a.ia = a.d.ia; a.bando = 'bueno'; a.sigueJ = a.unido = true; const y0 = a.pos.y, g0 = atan2(J.pos.x - a.pos.x, J.pos.z - a.pos.z), [g1, R1] = anguloLibre(a, y0 + 1.5, g0, 5.4, .6), R_ = max(3, R1), ocultos = gente.filter(o => o !== a && o.g.visible && o.bando !== 'adorno' && dxz(o, a) < 6.5); for (const o of ocultos) o.g.visible = false; $('nombres').style.display = 'none';
+    const ok = cinematica({ dur: 4.4, bajo: true, marx: false, textos: [[.1, 'Los rojitos de Ahora Nación', 'Llevan un ~y~casco~s~ en las manos. Acércate: es tu ~g~armadura~s~.']],
+      mover(dt, t) { const g = g1 - t * .15; a.yaw = g; a.pose = 'ofrece'; a.cm.visible = true; a.cm.position.y = 2.34 + abs(sin(t * 4)) * .2; animar(a, dt); if (rnd() < dt * 8) chorro('oro', V(a.pos.x, y0 + 2.7, a.pos.z), 1, 2); },
+      cam(t) { const g = g1 - t * .15, k = min(R_, 5.2 - t * .3); mirarA(a.pos.x + sin(g) * k, y0 + 1.9, a.pos.z + cos(g) * k, a.pos.x, y0 + 1.25, a.pos.z); },
+      fin: () => { for (const o of ocultos) o.g.visible = true; a.cm.position.y = 2.34; a.cm.visible = false; a.tc = 25; a.pose = null; this.tCasco = reloj + 4; J.casco = 60; S.premio(); arco(V(a.pos.x, y0 + 2.3, a.pos.z), V(J.pos.x, J.pos.y + 2, J.pos.z), .5, .08); decir(a, 'rojo', 1, true); aviso('Ahora Nación te da su casco: armadura llena'); } });
+    if (!ok) for (const o of ocultos) o.g.visible = true; return ok;
   },
   aviones(n) { if (this.vidrio.visible) { this.vidrio.visible = false; for (let i = 0; i < 10; i++) chorro('chispa', V(rnd(-12, 12), 14, rnd(-12, 12)), 10, 6); S.boom(.9); tremor = .7; cartel('Aviones de combate', 'Sal de los ~r~círculos rojos~s~.'); }
     for (let i = 0; i < n; i++) despues(i * .9, () => { if (!jefe) return; const a = rnd(PI * 2), d = V(cos(a), 0, sin(a)), m = poner('avion'), c = J.pos.clone(); m.scale.setScalar(1.5); mundo.add(m); m.rotation.y = atan2(d.x, d.z); let s = -60; S.ruido(1.5, 900, 200, .35); for (let k = -1; k <= 1; k++) { const x = clamp(c.x + d.x * k * 6 + rnd(-1, 1), -25, 25), z = clamp(c.z + d.z * k * 6 + rnd(-1, 1), -16, 20); despues(.55 + k * .15, () => bomba(x, z, 3, 17, 1.25)); } moviles.push({ mover(dt) { s += 52 * dt; m.position.set(c.x + d.x * s, 21, c.z + d.z * s); if (s > 70) { mundo.remove(m); return false; } } }); }); },
-  jefeSale() { this.f = 1; punto = 1; ponJefe(crear('rospigliosi', 0, -15), 'Fernando Rospigliosi'); cartel('Fernando Rospigliosi', 'Dispárale cuando baje el escudo.', 4); decir(jefe.a, 'rospigliosi', 1, true); this.aviones(2); },
+  /* Cada tanto, cuatro perros corren a lamerle los zapatos. La cámara lo muestra. Se cura hasta que los mates o pasen 9 segundos */
+  lamida(r) {
+    const c = gente.filter(a => a.tipo === 'congresista' && a.bando === 'malo' && !a.muerto && !a.captado && !a.fus).sort((x, y) => dxz(x, r) - dxz(y, r)).slice(0, 4); while (c.length < 4) { const p = lugar(4, 8, r); c.push(crear('congresista', p.x, p.z)); }
+    const y0 = r.pos.y, [g1, R1] = anguloLibre(r, y0 + 1.4, r.yaw, 6.2, .3), R_ = max(3.2, R1), G = [-1.75, -.95, .95, 1.75], ocultos = gente.filter(o => o !== r && !c.includes(o) && o.g.visible && o.bando !== 'adorno' && dxz(o, r) < 8), e = r.esc.visible; let ts = 0;
+    const largo = this.nLam++ ? 3.6 : 4.8; callar(); const ok = cinematica({ dur: largo, bajo: true, marx: false, textos: [[.1, 'Le lamen los zapatos', 'Rospigliosi se está ~g~curando~s~. Dispárales a los ~r~perros~s~.']],
+      mover: (dt, t) => {
+        r.vel.set(0, 0, 0); r.carga = 0; r.apunta = false; r.yaw = g1; r.pose = 'firme'; animar(r, dt); r.cabeza.rotation.x = t > 1.2 ? .3 : 0; const k = min(1, t / 1.15), q = k * (2 - k); c.forEach((a, i) => { const g = g1 + G[i], d = lerp(8.5, 1.95, q), x = r.pos.x + sin(g) * d, z = r.pos.z + cos(g) * d; a.pos.set(x, this.alto(x, z), z); a.yaw = g + PI; a.br = 0; a.golpe = 0; a.vel.set(-sin(g) * 6 * (k < 1 ? 1 : 0), 0, -cos(g) * 6 * (k < 1 ? 1 : 0)); a.pose = k < 1 ? null : 'lame'; animar(a, dt); });
+        if (k < 1) return; r.hp = min(r.hpMax, r.hp + r.hpMax * .014 * dt); if (rnd() < dt * 12) cruz(r.pos.x + rnd(-1.4, 1.4), y0 + rnd(.4, 4.2), r.pos.z + rnd(-1.4, 1.4)); if ((ts -= dt) < 0) { ts = .19; S.ruido(.1, 2600, 500, .22); S.tono(rnd(300, 420), 190, .07, .06, 'sine'); }
+      },
+      cam(t) { const u = clamp((t - .7) / .8, 0, 1), v = clamp((t - largo + 1.7) / .9, 0, 1), a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), g = g1 + .12 - t * .05, d = min(R_, lerp(lerp(6.2, 3.5, a), 5, b)), y = y0 + lerp(lerp(2.4, .85, a), 1.1, b), m = y0 + lerp(lerp(1.3, -.1, a), 3, b); mirarA(r.pos.x + sin(g) * d, y, r.pos.z + cos(g) * d, r.pos.x, m, r.pos.z); },
+      fin: () => { for (const o of ocultos) o.g.visible = true; r.esc.visible = e; r.pose = null; r.escudo = false; r.t = 8; r.estadoTxt = 'Le lamen los zapatos'; for (const a of c) { a.lame = true; a.tla = reloj + 9; } } });
+    if (ok) { r.esc.visible = false; for (const o of ocultos) o.g.visible = false; } return ok;
+  },
+  jefeSale() { this.f = 1; punto = 1; this.tLam = 12; this.nLam = 0; ponJefe(crear('rospigliosi', 0, -15), 'Fernando Rospigliosi'); cartel('Fernando Rospigliosi', 'Dispárale cuando baje el escudo.', 4); decir(jefe.a, 'rospigliosi', 1, true); this.aviones(2); },
   aliagaFin() { this.alT = false; if (jefe && jefe.a.tipo === 'aliaga') finJefe(); },
   meta() { return this.roto ? '4 de 4. Sal por el ~y~hueco de la pared~s~' : this.sal ? '4 de 4. Rompe la ~y~pared~s~ junto a Castillo' : this.f === 3 ? '3 de 4. Dispárale a la ~y~celda de Castillo~s~' : this.f ? '2 de 4. Destruye a ~r~Rospigliosi~s~' : this.q + cuantos('congresista') > 0 ? `1 de 4. Saca a los ~r~congresistas~s~: quedan ${this.q + cuantos('congresista')}` : '1 de 4. Destruye a ~r~López Aliaga~s~'; },
   marca() { return this.sal ? { x: 0, y: NC * HC + (this.roto ? 2.6 : 4.6), z: 24 } : this.f === 3 ? { x: 22.4, y: 5.4, z: -18.4 } : null; },
   vuelo: [
     { p: [0, 10.5, 21], m: [0, 1.5, -16], t: 'El Congreso', s: 'Los ~r~congresistas~s~ se vendieron. Sácalos a todos.' },
     { p: [-17, 7.4, 4], m: [-2, .5, -13], t: 'Junta a tu gente', s: 'Toca a los que caminan por aquí: ~g~pelean contigo~s~.' },
-    { p: [-5.2, 2.5, -9.2], m: [-7.6, 1.25, -13.6], t: 'Los rojitos de Ahora Nación', s: 'Llevan un ~y~casco~s~ en las manos. Acércate: es tu ~g~armadura~s~.', bajo: true },
     { p: [3, 6, -5], m: [0, 3.4, -23], t: 'Rospigliosi', s: 'Cuando no queden congresistas, sale ~r~Rospigliosi~s~. Destrúyelo.' },
     { p: [15.5, 4.6, -11.5], m: [24.6, 2.4, -20.4], t: 'Pedro Castillo', s: 'Está ~y~preso~s~ en esta celda. Rómpela y libéralo.' },
     { p: [3, 6.6, 7], m: [0, 5.2, 25.5], t: 'La salida', s: 'Castillo rompe esta ~y~pared~s~. Escapen juntos.' },
@@ -2488,8 +2540,9 @@ NIVELES.push({
       if (this.roto && !this.yendo && J.pos.z > 24 && abs(J.pos.x) < 3.8) { this.yendo = true; J.fijo = 3; J.inv = 9; let t = 0; S.premio(); moviles.push({ mover(dt) { t += dt; $('flash').style.opacity = min(1, t / 1.1); if (t > 1.3) { $('flash').style.opacity = 0; ganar(); return false; } } }); } return; }
     if (this.f === 3) return; const co = (t, m, seg) => { const k = 't_' + t; if (cuantos(t) < m && (this[k] = (this[k] === undefined ? seg : this[k]) - dt) < 0) { this[k] = seg; const p = PUERTAS[1 + floor(rnd(2))]; t === 'amarillo' ? crear(t, p[0], p[1]) : suelto(t, p[0], p[1]); } }; co('rojo', 5, 14); co('verde', 5, 12); co('jp', 6, 11); co('amarillo', 12, 4);
     if ((this.tF = (this.tF || 9) - dt) < 0) { this.tF = 12; const p = lugar(4, 14); soltar(J.tomos < 4 ? 'regalo' : rnd() < .5 ? 'fajo' : 'paneton', p.x, p.z); } if ((this.tAnt -= dt) < 0) { this.tAnt = 26; if (cuantos('antena') < 2) { const p = lugar(12, 22); obstaculo(crear('antena', p.x, p.z), 1, 3, 1).caja.tapa = true; hacerRejilla(); } }
-    if (this.f) { if (!jefe) return; if ((this.tAv -= dt) < 0) { this.tAv = 7.5; this.aviones(jefe.a.hp < jefe.a.hpMax * .5 ? 2 : 1); } if ((this.tC -= dt) < 0) { this.tC = 1.5; if (cuantos('congresista') < 11) this.congresista(); } if ((this.tPol -= dt) < 0) { this.tPol = 3; if (cuantos('policia') < 10) { const p = eleg(PUERTAS); crear('policia', p[0], p[1]); } } return; }
-    const ma = cuantos('congresista'); if (this.q > 0 && ma < 13 && (this.tC -= dt) < 0) { this.tC = .6; this.q--; this.congresista(); if ((this.q === 28 || this.q === 9) && this.al < 2) { this.al++; this.alT = true; const [x, z] = PUERTAS[this.al], a = crear('aliaga', x, z); ponJefe(a, 'López Aliaga'); cartel('López Aliaga', 'Deja trenes viejos por el piso. No los toques.'); decir(a, 'aliaga', 1, true); } }
+    if (this.f) { if (!jefe) return; { const r = jefe.a; if (r.tipo === 'rospigliosi' && !r.muerto && !r.em && (this.tLam -= dt) < 0 && r.hp < r.hpMax * .93 && reloj - tCineF > 5 && this.lamida(r)) { this.tLam = 32; return; } } if ((this.tAv -= dt) < 0) { this.tAv = 7.5; this.aviones(jefe.a.hp < jefe.a.hpMax * .5 ? 2 : 1); } if ((this.tC -= dt) < 0) { this.tC = 1.5; if (cuantos('congresista') < 11) this.congresista(); } if ((this.tPol -= dt) < 0) { this.tPol = 3; if (cuantos('policia') < 10) { const p = eleg(PUERTAS); crear('policia', p[0], p[1]); } } return; }
+    if (!vistasC.rojito && !this.f && !this.sal) { this.tRoj += dt; if (this.tRoj > (J.hp <= AJ.vida * .9 ? 5 : 12) && reloj - tCineF > 5 && !J.monta && J.suelo && this.rojito()) { vistasC.rojito = true; return; } }
+    const ma = cuantos('congresista'); if (this.q > 0 && ma < 13 && (this.tC -= dt) < 0) { this.tC = .6; this.q--; this.congresista(); if ((this.q === 28 || this.q === 9) && this.al < 2) { this.al++; this.alT = true; const [x, z] = PUERTAS[this.al], a = crear('aliaga', x, z); if (vistasC.aliaga) a.presentado = true; vistasC.aliaga = true; ponJefe(a, 'López Aliaga'); cartel('López Aliaga', 'Deja trenes viejos por el piso. No los toques.'); decir(a, 'aliaga', 1, true); } }
     if ((this.tPol -= dt) < 0) { this.tPol = 7; if (cuantos('policia') < 7) { const p = eleg(PUERTAS); crear('policia', p[0], p[1]); crear('policia', p[0] + 1, p[1]); } }
     if (this.q <= 0 && !ma && !this.alT) this.jefeSale();
   },
@@ -2570,7 +2623,7 @@ function pixelar(seg) { const p = $('pixel'); if (!p.childElementCount) p.innerH
 
 NIVELES.push({
   mision: 'Destruye los ~r~carros de Willax~s~',
-  nombre: 'La Plaza', letra: 'protesta', voces: 'nivel-3', musica: 'nivel-3', tam: [86, 78], ini: [0, 0, 27, 0], libros: ['deng', 'arguedas', 'benjamin'], cadaLibro: 14, maxSigue: 14, solitarios: true, flojos: .08, // aquí tus aliados casi no hacen daño
+  nombre: 'La Plaza', letra: 'protesta', voces: 'nivel-3', musica: 'nivel-3', tam: [86, 78], ini: [0, 0, 27, 0], libros: ['deng', 'gramsci', 'arguedas', 'benjamin', 'gramsci'], cadaLibro: 14, maxSigue: 14, solitarios: true, flojos: .08, // aquí tus aliados casi no hacen daño
   gana: ['Máscaras abajo', 'Milei, Abelardo, Noboa, Kast. Detrás de ellos, la Casa Blanca.'], sinTomos: 'Sin tomos. Los bots sueltan regalos.',
   hacer() {
     cielo2({ alto: '#5c6480', niebla: '#c99a72', cerca: 34, lejos: 130, hemi: 2.3, sol: 2.7, solC: '#ffd9a0', hemiC: '#ffe9d4', sueloC: '#8a6248' }); const E = ciudad(22), W = ciudad(22, false), OC = '#e2a63c', CR = '#f1e6d0', MAD = '#4a2c1a';
@@ -2929,7 +2982,7 @@ const ALTOG = [...Array(4)].map((_, k) => (k + 1) * G5.h);
 
 NIVELES.push({
   mision: 'Junta 8 ~b~archivos Epstein~s~ y llévalos a ~y~WikiLeaks~s~',
-  nombre: 'La Casa Blanca', letra: 'noticia', voces: 'nivel-5', musica: 'nivel-5', tam: [73, 73], techo: 8, ini: [0, 0, 30.5, 0], nombres: true, pisoJ: true, fuera: (x, z) => max(abs(x), abs(z)) > 34.4, vida: 'coca', libros: ['hegel', 'spinoza', 'benjamin', 'mao'], cadaLibro: 9, maxSigue: 7, odioJ: 1.1, contra: 1.4, suelta: .5, gana: ['Se publicó todo', 'La Casa Blanca se derrumbó. Pero los archivos apuntan a una isla.'], sinTomos: 'Sin tomos. Rompe floreros.',
+  nombre: 'La Casa Blanca', letra: 'noticia', voces: 'nivel-5', musica: 'nivel-5', tam: [73, 73], techo: 8, ini: [0, 0, 30.5, 0], nombres: true, pisoJ: true, fuera: (x, z) => max(abs(x), abs(z)) > 34.4, vida: 'coca', libros: ['gramsci', 'hegel', 'gramsci', 'spinoza', 'benjamin', 'gramsci', 'mao'], cadaLibro: 9, maxSigue: 7, odioJ: 1.1, contra: 1.4, suelta: .5, gana: ['Se publicó todo', 'La Casa Blanca se derrumbó. Pero los archivos apuntan a una isla.'], sinTomos: 'Sin tomos. Rompe floreros.',
   alto(x, z) { if (!enSalon(x, z) || z < G5.z) return abs(x) < 6.2 && z > -17.4 && z < -13 ? .5 : 0; const r = hypot(x, z - G5.z); if (r < G5.r || r > G5.fin + G5.b * 3) return 0; if (r > G5.fin) return (3 - floor((r - G5.fin) / G5.b)) * G5.h; return min(4, floor((r - G5.r) / G5.w) + 1) * G5.h; },
   hacer() {
     cielo2({ alto: '#8fb4d8', niebla: '#d9d2c2', cerca: 46, lejos: 130, hemi: 2.75, sol: .9, solC: '#fff0d0', hemiC: '#fffaf0', sueloC: '#e0d6c4' }); const E = ciudad(SL, false), C = ciudad(SL * 2, false), L = E.L, H = 5, CR = '#f4ecda', AZ = '#2f4f9a', MA = '#7a4a2c', OR = '#d9b45a'; semilla = 90210;
@@ -2976,7 +3029,7 @@ NIVELES.push({
     for (const [x, z] of [[-16.4, -19], [16.4, -19], [-5, 26.4], [5, 26.4], [-33.4, -8.6], [33.4, 8.6], [9, -33.6]]) obstaculo(crear('florero', x, z), .9, 2, .9);
     for (let i = 0; i < 40; i++) { const l = i < 26, s = i % 2 ? 1 : -1, x = l ? s * 19.8 : -17 + (i - 26) * 2.6, z = l ? -18 + floor(i / 2) * 3 : 19.8; crear('publico', x, z, { mod: eleg(['congresistaG', 'gringo1', 'migrante1', 'estudiante0', 'estudiante1', 'periodista', 'famoso0', 'famoso1', 'lobista']), s: 1, y: 5.3, yaw: l ? -s * PI / 2 : PI, pose: rnd() < .5 ? 'arriba' : 'cel' }); }
     const n = (t, c, a, b) => { for (let i = 0; i < c; i++) { const q = lugar(a, b); crear(t, q.x, q.z); } }; n('ciudadano', 20, 4, 60); for (const [x, z, t] of [[-9, 9, 'antena'], [11, -8, 'parlante'], [sx5(0) + 2, sx5(1), 'antena'], [sx5(4) - 2, sx5(3), 'parlante']]) if (libre(x, z)) obstaculo(crear(t, x, z), 1, 3, 1); n('pastor', 2, 12, 40); n('congresistaG', 2, 14, 26); n('gringo', 1, 16, 28); n('zombi', 1, 12, 22); n('fentanilico', 8, 8, 70); n('vagabundo', 7, 8, 70); for (let i = 0; i < 11; i++) { const q = lugar(6, 60); soltar(i % 2 ? 'burger' : 'coca', q.x, q.z, { v: 90 }); } for (let i = 0; i < 3; i++) { const q = lugar(5, 40); soltar('botiquin', q.x, q.z, { v: 60 }); } for (let i = 0; i < 5; i++) { const q = lugar(6, 46); soltar('casco', q.x, q.z, { v: 120 }); } hacerRejilla();
-    if (!p) { soltar('libro', -3, 27.4, { libro: 'spinoza', v: 1e9 }); soltar('libro', 3, 27.4, { libro: 'benjamin', v: 1e9 }); soltar('libro', 0, 24.6, { libro: 'hegel', v: 1e9 }); } // para empezar
+    if (!p) { soltar('libro', -3, 27.4, { libro: 'spinoza', v: 1e9 }); soltar('libro', 3, 27.4, { libro: 'benjamin', v: 1e9 }); soltar('libro', 0, 24.6, { libro: 'gramsci', v: 1e9 }); } // para empezar
     despues(5.5, () => guia('Los ~b~archivos~s~ son los cuadros celestes del mapa. La flecha del texto de abajo te lleva al más cercano.')); despues(12, () => guia('Coca-Colas y hamburguesas te curan. Los cascos te dan armadura.')); despues(19, () => guia('Las ondas se roban a tu gente: arcoíris o religión. Rompe antenas y propaganda.'));
   },
   tele(k) { const [x, z, ry] = this.paredes[k]; if (gente.some(a => a.tipo === 'teleFox' && !a.muerto && a.k === k)) return; crear('teleFox', x, z, { y: 3, yaw: ry, k }); },
@@ -3131,7 +3184,7 @@ tipo('capitan', { mod: 'putin', bando: 'neutro', hp: 1, intocable: true, vuela: 
 
 NIVELES.push({
   mision: 'Destruye a ~r~Bibi~s~',
-  nombre: 'La isla', letra: 'isla', nombres: true, voces: 'nivel-6', musica: 'nivel-6', tam: [96, 96], ini: [0, 0, 36, 0], gana: ['', ''], sinTomos: 'Sin tomos. Los enemigos sueltan regalos.', vida: 'suministro', suelta: .4, odioJ: 1.15, contra: 1.2, contraA: .09, maxSigue: 4, maxVet: 4,
+  nombre: 'La isla', letra: 'isla', nombres: true, voces: 'nivel-6', musica: 'nivel-6', tam: [96, 96], ini: [0, 0, 36, 0], gana: ['', ''], sinTomos: 'Sin tomos. Los enemigos sueltan regalos.', vida: 'suministro', suelta: .4, odioJ: 1.15, contra: 1.2, contraA: .09, maxSigue: 4, maxVet: 4, sinLibro: 'gramsci',
   fuera: (x, z) => hypot(x, z) > RI, muroEm: (x, z) => hypot(x, z) > RI - 2, limite(p) { const l = radio(p); if (l > RI) { p.x *= RI / l; p.z *= RI / l; } },
   hacer() {
     agua = -.55; cielo2({ alto: '#8a0f0a', niebla: '#c23a1c', cerca: 34, lejos: 140, hemi: 2.1, sol: 2.2, solC: '#ff9a6a', hemiC: '#ffc4a8', sueloC: '#6a2a1a', rio: true, a1: '#2a0709', a2: '#8a2a1a' }); this.rayos = false; const E = ciudad(24); E.add(cil(47, 52, 2.6, 60), '#c98a5a', 0, -1.32, 0).add(cil(41, 41.6, .1, 54), '#5a5a30', 0, .02, 0); for (let i = 0; i < 60; i++) { const a = azar() * 6.3, r = azar() * 38; E.add(cil(1 + azar() * 2, 1.4 + azar() * 2, .05, 9), eleg2(['#4a4a28', '#6a6236', '#70502c']), cos(a) * r, .055, sin(a) * r); }
@@ -3207,7 +3260,7 @@ NIVELES.push({
     if ((this.tB -= dt) < 0 && !this.baile) { this.tB = 44; const c = lugar(9, 16); for (let i = 0; i < 5; i++) { const g = i * 1.257; crear('lobista', c.x + cos(g) * 3, c.z + sin(g) * 3); } cartel('Interrumpe el baile', 'Los ~r~hombres de sombrero negro~s~ curan a Bibi.', 2.8); bailar(c.x, c.z, 10, v => { const a = jefe && jefe.a; if (!a || a.inmortal) return; a.hp = min(a.hpMax * (this.f === 5 ? .6 : 1), a.hp + a.hpMax * .09); arco(V(c.x, 2, c.z), centro(a), .8, .2); aviso('Bibi recuperó mucha vida'); }, .009); }
   },
   tiraLibro(id, chi) { const s = chi ? this.xc : this.xr, p = lugar(3, 14), o = V(s.pos.x * .93, 16, s.pos.z), t = 2.2, l = LIBROS[id]; s.tg = .3; const m = ITEM.libro.hacer({ libro: id }); m.scale.setScalar(1.5); S.tono(880, 1320, .3, .15, 'triangle'); if (id === 'ruzzarin') rotulo('cae', 1, 'China lanzó un libro: ' + l.titulo, 4, 'cae'); lanzar('libro', o, V((p.x - o.x) / t, 9 * t / 2 - o.y / t, (p.z - o.z) / t), { malla: m, g: 9, v: 5, dano: 0, aliado: true, fantasma: true, entrega: true, piso(q) { soltar('libro', q.pos.x, q.pos.z, { libro: id, v: 90 }); } }); },
-  sig() { if (!this.mazo || !this.mazo.length) this.mazo = [...Object.keys(LIBROS).filter(k => k !== 'capital' && k !== 'ruzzarin')].sort(() => Math.random() - .5); return this.mazo.pop(); },
+  sig() { if (!this.mazo || !this.mazo.length) this.mazo = [...Object.keys(LIBROS).filter(k => !/^(capital|ruzzarin|gramsci)$/.test(k))].sort(() => Math.random() - .5); return this.mazo.pop(); },
   mar: '#5b7f9c', suelo(g) { g.fillStyle = '#b79a72'; g.beginPath(); g.arc(0, 0, RI, 0, 7); g.fill(); },
 });
 
