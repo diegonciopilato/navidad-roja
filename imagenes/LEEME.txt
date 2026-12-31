@@ -1,3 +1,13 @@
+INFOGRAFÍA PARA DONAR (edificio grande del nivel 1)
+
+infografia.jpg
+
+Vertical, 3 de ancho por 4 de alto. Ejemplo: 1500 x 2000 píxeles.
+Pon tu QR grande, con borde blanco. Menos de 1 MB para que cargue rápido.
+Sirve jpg, png, jpeg o webp. Todo en minúsculas, sin tilde.
+Si falta, el edificio dice "Muy pronto".
+
+
 FOTOS DE LOS ARCHIVOS
 
 Pon aquí tus 8 fotos con estos nombres exactos:
