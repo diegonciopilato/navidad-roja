@@ -1,0 +1,15 @@
+FOTOS DE LOS ARCHIVOS
+
+Pon aquí tus 8 fotos con estos nombres exactos:
+
+archivo-1.jpg   (también sale al final del nivel 3)
+archivo-2.jpg
+archivo-3.jpg
+archivo-4.jpg
+archivo-5.jpg
+archivo-6.jpg
+archivo-7.jpg
+archivo-8.jpg
+
+Sirve jpg, png, jpeg o webp. Todo en minúsculas.
+Si falta una foto, el juego muestra el papel censurado.
