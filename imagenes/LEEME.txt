@@ -23,6 +23,8 @@ pc-yape
 
 Cualquier tamaño. Si es larga, se baja con la rueda o con el dedo.
 
+cuadro-minecraft   (opcional, cuadrada. Ya hay un cuadro dibujado)
+
 
 DOCUMENTOS SECRETOS (nivel 5)
 
@@ -35,6 +37,8 @@ archivo-6
 archivo-7
 archivo-8
 
+Cualquier tamaño y formato: el juego lee las nuevas apenas las subas.
+Las 8 primeras, subidas por error, no salen en el juego.
 Si falta una, sale un papel censurado.
 
 

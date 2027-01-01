@@ -12,9 +12,9 @@ Fotos: jpg, png, jpeg o webp. Audios: mp3.
   imagenes/pc-tiktok.jpg                         Computadora del licenciado
   imagenes/pc-x.jpg                              Computadora del licenciado
   imagenes/pc-yape.jpg                           Computadora del licenciado
-  audios/intro/xi-1.mp3                          "Necesitamos tu ayuda"
-  audios/intro/putin-1.mp3                       "La Navidad ha sido tomada e instrumentalizada por las corporaciones"
-  audios/intro/lula-1.mp3                        "Te ayudaremos. Contamos contigo"
+  audios/intro/putin-1.mp3                       "Necesitamos tu ayuda". Opcional: ya hay vocecita
+  audios/intro/lula-1.mp3                        "La Navidad ha sido tomada e instrumentalizada por las corporaciones". Opcional
+  audios/intro/xi-1.mp3                          "Te ayudaremos. Contamos contigo". Opcional
   audios/musica/intro.mp3                        Música de la escena inicial
   audios/musica/mision-cumplida.mp3              Sonido de cada victoria
   audios/nivel-3/bots-grupo.mp3                  Sonido largo de los bots, por grupos
@@ -24,6 +24,7 @@ Fotos: jpg, png, jpeg o webp. Audios: mp3.
 2. FOTOS: carpeta "imagenes"
 
   qr-yape-3.jpg              Yape 3, opcional
+  cuadro-minecraft.jpg       Cuadro que tapa el cuarto secreto, cuadrado (ya hay uno dibujado)
   lata-coca-cola.jpg         Etiqueta de Coca-Cola, horizontal
   libro-gramsci.jpg          Tapa: Cuadernos de la cárcel
   libro-lenin.jpg            Tapa: Lenin
