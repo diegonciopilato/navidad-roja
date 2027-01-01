@@ -1,0 +1,10 @@
+VIDEOS QUE EL JUEGO LEE SOLO
+
+Ponlos en esta carpeta (videos) con estos nombres.
+
+trump.mp4   Pantalla detrás de Trump, nivel 4. Sin sonido, se repite. Mejor corto: 10 a 30 segundos, 480p.
+china.mp4   Después del texto final. Con sonido si lo tiene. Mejor 720p.
+
+Formato: mp4 (H.264). Sirve echado o parado.
+La web de GitHub acepta hasta 25 MB por archivo.
+Si falta uno, el juego sigue igual.

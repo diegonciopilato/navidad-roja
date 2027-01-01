@@ -1,0 +1,185 @@
+﻿NAVIDAD ROJA: LO QUE FALTA SUBIR
+
+Súbelo a GitHub en la carpeta que dice cada bloque.
+Todo en minúsculas, sin tildes. Nada es obligatorio: si falta, el juego sigue.
+Fotos: jpg, png, jpeg o webp. Audios: mp3.
+
+1. LO PRIMERO
+
+  videos/trump.mp4                               Pantalla detrás de Trump, nivel 4
+  videos/china.mp4                               Después del texto final
+  imagenes/pc-instagram.jpg                      Computadora del licenciado
+  imagenes/pc-tiktok.jpg                         Computadora del licenciado
+  imagenes/pc-x.jpg                              Computadora del licenciado
+  imagenes/pc-yape.jpg                           Computadora del licenciado
+  audios/intro/xi-1.mp3                          "Necesitamos tu ayuda"
+  audios/intro/putin-1.mp3                       "La Navidad ha sido tomada e instrumentalizada por las corporaciones"
+  audios/intro/lula-1.mp3                        "Te ayudaremos. Contamos contigo"
+  audios/musica/intro.mp3                        Música de la escena inicial
+  audios/musica/mision-cumplida.mp3              Sonido de cada victoria
+  audios/nivel-3/bots-grupo.mp3                  Sonido largo de los bots, por grupos
+  imagenes/disco-nirvana.jpg                     Nirvana versión Simpsons, cuadrada
+  imagenes/archivo-1.jpg hasta archivo-8.jpg     Documentos secretos nuevos
+
+2. FOTOS: carpeta "imagenes"
+
+  qr-yape-3.jpg              Yape 3, opcional
+  lata-coca-cola.jpg         Etiqueta de Coca-Cola, horizontal
+  libro-gramsci.jpg          Tapa: Cuadernos de la cárcel
+  libro-lenin.jpg            Tapa: Lenin
+  libro-mao.jpg              Tapa: Mao
+  libro-che.jpg              Tapa: Che Guevara
+  libro-tupac.jpg            Tapa: Túpac Amaru II
+  libro-deng.jpg             Tapa: Deng Xiaoping
+  libro-benjamin.jpg         Tapa: Walter Benjamin
+  libro-ruzzarin.jpg         Tapa: Materialismo político
+  bot-1.jpg                  Foto de perfil de bot, cuadrada
+  bot-2.jpg                  Foto de perfil de bot, cuadrada
+  bot-3.jpg                  Foto de perfil de bot, cuadrada
+  bot-4.jpg                  Foto de perfil de bot, cuadrada
+  bot-5.jpg                  Foto de perfil de bot, cuadrada
+  bot-6.jpg                  Foto de perfil de bot, cuadrada
+  bot-7.jpg                  Foto de perfil de bot, cuadrada
+  bot-8.jpg                  Foto de perfil de bot, cuadrada
+
+3. MÚSICA: carpeta "audios/musica"
+
+  nivel-1-b.mp3              Piura, canción 2
+  nivel-2-b.mp3              Congreso, canción 2
+  nivel-6-b.mp3              La isla, canción 2
+  jefe.mp3                   Cualquier jefe sin canción propia
+  jefe-rospigliosi.mp3       Rospigliosi
+  jefe-cerimedo.mp3          Cerimedo
+  jefe-zuckerberg.mp3        Persecución de Zuckerberg
+  jefe-abelardo.mp3          Abelardo
+  jefe-kast.mp3              Kast
+  jefe-becerro.mp3           Becerro de Oro
+  jefe-kraken.mp3            Kraken
+  jefe-maxwell.mp3           Maxwell
+  jefe-bibi.mp3              Bibi
+  velocidad.mp3              Zapatillas rápidas
+  fantasma.mp3               Poder final: el fantasma del comunismo
+
+4. VOCES DE PERSONAJES QUE NO TIENEN NINGUNA
+
+  NIVEL 1: carpeta "audios/nivel-1"
+    damnificado-1.mp3       Gente del techo que salvas
+    damnificado-2.mp3       Gente del techo que salvas
+    damnificado-3.mp3       Gente del techo que salvas
+
+  NIVEL 2: carpeta "audios/nivel-2"
+    rospigliosi-1.mp3       Rospigliosi: "¡Orden!"
+    rospigliosi-2.mp3       Rospigliosi: "Al pueblo se le gobierna"
+    rospigliosi-3.mp3       Rospigliosi
+    rospigliosi-4.mp3       Rospigliosi
+    jp-1.mp3                Aliado JP
+    rojo-1.mp3              Rojitos de Ahora Nación
+    castillo-1.mp3          Castillo
+    castillo-2.mp3          Castillo
+    policia-1.mp3           Policía
+
+  NIVEL 3: carpeta "audios/nivel-3"
+    soldado-1.mp3           Soldado
+    senora-1.mp3            Señora
+    senora-2.mp3            Señora
+    gatito-1.mp3            Gatito (por ahora usa la del nivel 2)
+    gatito-2.mp3            Gatito (por ahora usa la del nivel 2)
+    willax-1.mp3            Willax
+    cerimedo-1.mp3          Cerimedo
+    cerimedo-2.mp3          Cerimedo
+    zuckerberg-1.mp3        Zuckerberg
+    zuckerberg-2.mp3        Zuckerberg: "No debiste investigar tanto"
+
+  NIVEL 4: carpeta "audios/nivel-4"
+    airbnb-1.mp3            Airbnb
+    milei-1.mp3             Milei
+    milei-2.mp3             Milei
+    abelardo-1.mp3          Abelardo
+    noboa-1.mp3             Noboa
+    kast-1.mp3              Kast
+    migrante-1.mp3          Migrante
+    migrante-2.mp3          Migrante
+
+  NIVEL 5: carpeta "audios/nivel-5"
+    trump-1.mp3             Trump (por ahora usa la del nivel 4)
+    trump-2.mp3             Trump (por ahora usa la del nivel 4)
+    trump-3.mp3             Trump (por ahora usa la del nivel 4)
+    trump-4.mp3             Trump (por ahora usa la del nivel 4)
+    congresista-1.mp3       Congresista (por ahora usa la del nivel 2)
+    musk-1.mp3              Musk
+    musk-2.mp3              Musk
+    karp-1.mp3              Karp
+    zuckerberg-1.mp3        Zuckerberg
+    taylor-1.mp3            Taylor Swift
+    mrbeast-1.mp3           MrBeast
+    mrbeast-2.mp3           MrBeast
+    britney-1.mp3           Britney
+    playa-1.mp3             Gente de playa
+    celeste-1.mp3           Celeste
+    reina-1.mp3             Reina
+    alfa-1.mp3              Alpha male
+    charlie-1.mp3           Charlie Kirk
+    charlie-2.mp3           Charlie Kirk
+    charlie-3.mp3           Charlie Kirk
+    aguila-1.mp3            Águila
+    aguila-2.mp3            Águila
+
+  NIVEL 6, LA ISLA: carpeta "audios/nivel-6"
+    ricos-1.mp3             Invitados de la isla
+    ricos-2.mp3             Invitados de la isla
+    ruedas-1.mp3            Invitado en silla
+    linguista-1.mp3         Gnomo Chomskzilla
+    michael-1.mp3           Michael
+    gatito-1.mp3            Gatito (por ahora usa la del nivel 2)
+    gatito-2.mp3            Gatito (por ahora usa la del nivel 2)
+    kraken-1.mp3            Kraken. El 2 suena cuando vuelve
+    kraken-2.mp3            Kraken. El 2 suena cuando vuelve
+    maxwell-1.mp3           Maxwell
+    epstein-1.mp3           Epstein
+    epstein-2.mp3           Epstein
+    bibi-1.mp3              Bibi
+    bibi-2.mp3              Bibi
+    bibi-3.mp3              Bibi
+    keiko-1.mp3             Keiko resucitada (por ahora usa la del nivel 1)
+    keiko-2.mp3             Keiko resucitada (por ahora usa la del nivel 1)
+    alberto-1.mp3           Alberto resucitado
+    alberto-2.mp3           Alberto resucitado
+    noboa-1.mp3             Noboa
+    trump-1.mp3             Trump (por ahora usa la del nivel 4)
+    trump-2.mp3             Trump (por ahora usa la del nivel 4)
+    milei-1.mp3             Milei
+    abelardo-1.mp3          Abelardo
+    kast-1.mp3              Kast
+    lobista-1.mp3           Sombrero negro (por ahora usa la del nivel 5)
+    foucault-1.mp3          Foucault
+    beauvoir-1.mp3          Simone de Beauvoir
+    aliado-1.mp3            Soldados rusos y chinos
+
+5. FRASES EXTRA: ya tienen voz, estas suman
+
+  NIVEL 1: carpeta "audios/nivel-1"
+    keiko-1.mp3             Keiko resucitada: "Eso les pasa por no mudarse"
+
+  NIVEL 2: carpeta "audios/nivel-2"
+    gatito-2.mp3            Gatito
+
+  NIVEL 3: carpeta "audios/nivel-3"
+    bot-5.mp3               Bots: "Liberen a Cuba, gracias Trump"
+    bot-6.mp3               Bots: "Liberemos a Venezuela"
+    bot-7.mp3               Bots: "Viva el libre mercado"
+    bot-8.mp3               Bots: "Serrano ignorante"
+    anuncio-3.mp3           Anuncios de Zuckerberg
+    anuncio-4.mp3           Anuncios de Zuckerberg
+    anuncio-5.mp3           Anuncios de Zuckerberg
+
+  NIVEL 4: carpeta "audios/nivel-4"
+    ice-1.mp3               ICE
+    trump-2.mp3             Trump
+    trump-3.mp3             Trump
+    trump-4.mp3             Trump
+
+  NIVEL 5: carpeta "audios/nivel-5"
+    assange-2.mp3           Assange: "Dámelos, necesito los archivos Epstein"
+
+  NIVEL 6, LA ISLA: carpeta "audios/nivel-6"
+    melon-2.mp3             Melon Brusk: "¡No diré nada, pero déjenme entrar!"

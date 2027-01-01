@@ -5,15 +5,23 @@ Sirve jpg, png, jpeg o webp. Menos de 1 MB cada una para que cargue rápido.
 Para cambiar una: sube otra con el mismo nombre y borra la vieja.
 
 
-YAPE (nivel 1, en la fachada de 3 casas al azar)
+MURALES CON QR (nivel 1: 3 paredes al azar, del piso al techo)
 
 qr-yape-1
-qr-yape-2   (opcional)
+qr-yape-2
 qr-yape-3   (opcional)
 
-Con una sola foto, las 3 casas usan la misma.
-Vertical 3:4 llena el panel. Cuadrada también sirve.
-Deja borde blanco alrededor del QR.
+Sale solo la imagen, sin textos del juego.
+
+
+COMPUTADORA DEL LICENCIADO (cuarto secreto, nivel 5)
+
+pc-instagram
+pc-tiktok
+pc-x
+pc-yape
+
+Cualquier tamaño. Si es larga, se baja con la rueda o con el dedo.
 
 
 DOCUMENTOS SECRETOS (nivel 5)
