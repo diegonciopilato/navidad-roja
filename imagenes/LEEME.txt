@@ -1,25 +1,47 @@
-INFOGRAFÍA PARA DONAR (edificio grande del nivel 1)
+FOTOS QUE EL JUEGO LEE SOLO
 
-infografia.jpg
-
-Vertical, 3 de ancho por 4 de alto. Ejemplo: 1500 x 2000 píxeles.
-Pon tu QR grande, con borde blanco. Menos de 1 MB para que cargue rápido.
-Sirve jpg, png, jpeg o webp. Todo en minúsculas, sin tilde.
-Si falta, el edificio dice "Muy pronto".
+Ponlas en esta carpeta (imagenes) con estos nombres.
+Sirve jpg, png, jpeg o webp. Menos de 1 MB cada una para que cargue rápido.
+Para cambiar una: sube otra con el mismo nombre y borra la vieja.
 
 
-FOTOS DE LOS ARCHIVOS
+YAPE (nivel 1, en la fachada de 3 casas al azar)
 
-Pon aquí tus 8 fotos con estos nombres exactos:
+qr-yape-1
+qr-yape-2   (opcional)
+qr-yape-3   (opcional)
 
-archivo-1.jpg   (también sale al final del nivel 3)
-archivo-2.jpg
-archivo-3.jpg
-archivo-4.jpg
-archivo-5.jpg
-archivo-6.jpg
-archivo-7.jpg
-archivo-8.jpg
+Con una sola foto, las 3 casas usan la misma.
+Vertical 3:4 llena el panel. Cuadrada también sirve.
+Deja borde blanco alrededor del QR.
 
-Sirve jpg, png, jpeg o webp. Todo en minúsculas.
-Si falta una foto, el juego muestra el papel censurado.
+
+DOCUMENTOS SECRETOS (nivel 5)
+
+archivo-1   (también sale al final del nivel 3)
+archivo-2
+archivo-3
+archivo-4
+archivo-5
+archivo-6
+archivo-7
+archivo-8
+
+Si falta una, sale un papel censurado.
+
+
+DISCO NIRVANA, VERSIÓN SIMPSONS (cuadrada)
+
+disco-nirvana
+
+
+TAPAS DE LIBROS QUE FALTAN (verticales)
+
+libro-gramsci
+libro-lenin
+libro-mao
+libro-che
+libro-tupac
+libro-deng
+libro-benjamin
+libro-ruzzarin
